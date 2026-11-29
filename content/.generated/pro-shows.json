@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-11-29T04:56:02.448Z",
+  "fetchedAt": "2026-11-29T14:52:58.153Z",
   "shows": [
-    {
-      "id": "emerald-city-comedy-club-2026-11-29T05:30:00Z-ben-palmer",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Ben Palmer",
-      "start": "2026-11-29T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/391319",
-      "image": "https://files.seatengine.com/talent/headshots/photos/96722/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-11-29T05:45:00Z-gabriel-rutledge",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Gabriel Rutledge",
-      "start": "2026-11-29T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/370341",
-      "image": "https://files.seatengine.com/talent/headshots/photos/53791/full/data"
-    },
     {
       "id": "tacoma-comedy-club-2026-11-30T00:00:00Z-teachers-gone-bad-bingo-edition",
       "clubSlug": "tacoma-comedy-club",
@@ -488,6 +472,14 @@
       "start": "2027-01-05T17:30:00",
       "url": "https://www.eventbrite.com/e/standup-comedy-class-with-andrew-frank-tickets-2004049058682",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/25057_image.png"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-08T03:30:00Z-francisco-ramos",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Francisco Ramos",
+      "start": "2027-01-08T03:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389145",
+      "image": "https://files.seatengine.com/talent/headshots/photos/96228/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-08 18:00:00-comedy-show-caitlin-peluffo-jan-8th-and-9th-at-laughs-comedy",
