@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-11-28T23:13:06.194Z",
+  "fetchedAt": "2026-11-29T04:56:02.448Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-11-29T03:00:00Z-gabriel-rutledge",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Gabriel Rutledge",
-      "start": "2026-11-29T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/370338",
-      "image": "https://files.seatengine.com/talent/headshots/photos/53791/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-11-29T03:00:00Z-ben-palmer",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Ben Palmer",
-      "start": "2026-11-29T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/391318",
-      "image": "https://files.seatengine.com/talent/headshots/photos/96722/full/data"
-    },
     {
       "id": "emerald-city-comedy-club-2026-11-29T05:30:00Z-ben-palmer",
       "clubSlug": "emerald-city-comedy-club",
@@ -258,12 +242,28 @@
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-FahimAnwar_SEA-122026-1080.png"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-11T03:00:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-11T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/372863",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-11T03:30:00Z-natasha-leggero",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Natasha Leggero",
       "start": "2026-12-11T03:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/387107",
       "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-12T03:00:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-12T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/372864",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-12T03:00:00Z-natasha-leggero",
@@ -282,6 +282,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-12T05:45:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-12T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/372866",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-13T00:00:00Z-dustin-anderson",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Dustin Anderson",
@@ -290,12 +298,28 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/94853/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-13T02:00:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-13T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/372865",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-13T03:00:00Z-natasha-leggero",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Natasha Leggero",
       "start": "2026-12-13T03:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/387110",
       "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-13T04:45:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-13T04:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/372867",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-13T05:30:00Z-natasha-leggero",
