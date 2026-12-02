@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T08:20:44.416Z",
+  "fetchedAt": "2026-12-02T09:55:14.641Z",
   "shows": [
     {
       "id": "tacoma-comedy-club-2026-12-03T03:00:00Z-jake-cornell",
@@ -218,6 +218,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-11T05:45:00Z-usama-siddiquee",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Usama Siddiquee",
+      "start": "2026-12-11T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/398136",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
+    },
+    {
       "id": "tacoma-comedy-club-2026-12-12T03:00:00Z-usama-siddiquee",
       "clubSlug": "tacoma-comedy-club",
       "title": "Usama Siddiquee",
@@ -328,14 +336,6 @@
       "start": "2026-12-13T22:00:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/364972",
       "image": "https://files.seatengine.com/talent/headshots/photos/90965/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-14T03:00:00Z-adam-mamawala",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Adam Mamawala",
-      "start": "2026-12-14T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/387597",
-      "image": "https://files.seatengine.com/talent/headshots/photos/95670/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-15T03:30:00Z-tommy-armstrong",
@@ -576,6 +576,38 @@
       "start": "2027-01-15T19:00:00",
       "url": "https://www.eventbrite.com/e/jim-norton-stupid-smile-jan-22nd-and-23rd-laughs-comedy-tickets-2004696683746",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-JimNorton_SEA-10222027-1080.png"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-16T03:00:00Z-steph-tolev",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steph Tolev",
+      "start": "2027-01-16T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/387557",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94759/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-16T05:45:00Z-steph-tolev",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steph Tolev",
+      "start": "2027-01-16T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/387555",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94759/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-17T02:00:00Z-steph-tolev",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steph Tolev",
+      "start": "2027-01-17T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/387556",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94759/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-17T04:45:00Z-steph-tolev",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steph Tolev",
+      "start": "2027-01-17T04:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/387554",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94759/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-21 20:00:00-comedy-show-ricci-armani-jan-21st-thursday-at-8pm-laughs-com",
