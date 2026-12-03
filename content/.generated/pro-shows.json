@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-12-02T09:55:14.641Z",
+  "fetchedAt": "2026-12-03T14:18:27.421Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-03T03:00:00Z-jake-cornell",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Jake Cornell",
-      "start": "2026-12-03T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/386979",
-      "image": "https://files.seatengine.com/talent/headshots/photos/95473/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-03T03:30:00Z-aaron-weber",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-03T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/359833",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
     {
       "id": "laughs-comedy-club-2026-12-03 19:00:00-comedy-show-liz-blanc-on-dec-3rd-at-7pm-at-laughs-comedy-clu",
       "clubSlug": "laughs-comedy-club",
@@ -336,6 +320,14 @@
       "start": "2026-12-13T22:00:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/364972",
       "image": "https://files.seatengine.com/talent/headshots/photos/90965/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-14T03:00:00Z-adam-mamawala",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Adam Mamawala",
+      "start": "2026-12-14T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/387597",
+      "image": "https://files.seatengine.com/talent/headshots/photos/95670/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-15T03:30:00Z-tommy-armstrong",
