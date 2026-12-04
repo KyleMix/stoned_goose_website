@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-03T14:18:27.421Z",
+  "fetchedAt": "2026-12-04T09:27:58.313Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-03 19:00:00-comedy-show-liz-blanc-on-dec-3rd-at-7pm-at-laughs-comedy-clu",
@@ -8,30 +8,6 @@
       "start": "2026-12-03T19:00:00",
       "url": "https://www.eventbrite.com/e/comedy-show-liz-blanc-on-dec-3rd-at-7pm-at-laughs-comedy-club-tickets-2002849198869",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/LaughsCC-Eventbrite-LizBlanc-12032026-1080.png"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-04T03:00:00Z-aaron-branch",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Branch",
-      "start": "2026-12-04T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/376513",
-      "image": "https://files.seatengine.com/talent/headshots/photos/90622/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-04T03:30:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-04T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359841",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-04T03:30:00Z-craig-robinson",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Robinson",
-      "start": "2026-12-04T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/370029",
-      "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
       "id": "laughs-comedy-club-2026-12-04 19:15:00-comedy-show-dulc-sloan-on-dec-4th-and-5th-at-laughs-comedy-c",
@@ -74,20 +50,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-05T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359844",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-michael-blackson",
       "clubSlug": "tacoma-comedy-club",
       "title": "Michael Blackson",
       "start": "2026-12-05T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/363337",
       "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-aaron-weber",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Aaron Weber",
+      "start": "2026-12-05T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/359844",
+      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
     },
     {
       "id": "tacoma-comedy-club-2026-12-06T03:00:00Z-michael-blackson",
@@ -122,20 +98,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-06T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359845",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
       "clubSlug": "tacoma-comedy-club",
       "title": "Michael Blackson",
       "start": "2026-12-06T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/363338",
       "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Aaron Weber",
+      "start": "2026-12-06T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/359845",
+      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
     },
     {
       "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
