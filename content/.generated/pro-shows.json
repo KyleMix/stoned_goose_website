@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T20:11:51.408Z",
+  "fetchedAt": "2026-12-05T05:32:30.807Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-04 19:15:00-comedy-show-dulc-sloan-on-dec-4th-and-5th-at-laughs-comedy-c",
@@ -10,30 +10,6 @@
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-DulceSloan_SEA-122026-1080.png"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-05T03:00:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-05T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363335",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-05T03:00:00Z-craig-robinson",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Robinson",
-      "start": "2026-12-05T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/370030",
-      "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-05T03:30:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-05T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359842",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
       "id": "emerald-city-comedy-club-2026-12-05T05:30:00Z-craig-robinson",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Craig Robinson",
@@ -42,20 +18,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-05T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363337",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-aaron-weber",
       "clubSlug": "tacoma-comedy-club",
       "title": "Aaron Weber",
       "start": "2026-12-05T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/359844",
       "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-michael-blackson",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Michael Blackson",
+      "start": "2026-12-05T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/363337",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
     },
     {
       "id": "tacoma-comedy-club-2026-12-06T03:00:00Z-michael-blackson",
@@ -90,20 +66,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-06T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363338",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
       "clubSlug": "tacoma-comedy-club",
       "title": "Aaron Weber",
       "start": "2026-12-06T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/359845",
       "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Michael Blackson",
+      "start": "2026-12-06T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/363338",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
     },
     {
       "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
