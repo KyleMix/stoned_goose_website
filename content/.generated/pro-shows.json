@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T05:32:30.807Z",
+  "fetchedAt": "2026-12-05T15:02:11.672Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-04 19:15:00-comedy-show-dulc-sloan-on-dec-4th-and-5th-at-laughs-comedy-c",
@@ -8,30 +8,6 @@
       "start": "2026-12-04T19:15:00",
       "url": "https://www.eventbrite.com/e/comedy-show-dulce-sloan-on-dec-4th-and-5th-at-laughs-comedy-club-seattle-tickets-1989412721002",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-DulceSloan_SEA-122026-1080.png"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-05T05:30:00Z-craig-robinson",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Robinson",
-      "start": "2026-12-05T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/370032",
-      "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-05T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359844",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-05T05:45:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-05T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363337",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
     },
     {
       "id": "tacoma-comedy-club-2026-12-06T03:00:00Z-michael-blackson",
@@ -66,20 +42,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-06T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359845",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
       "clubSlug": "tacoma-comedy-club",
       "title": "Michael Blackson",
       "start": "2026-12-06T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/363338",
       "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Aaron Weber",
+      "start": "2026-12-06T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/359845",
+      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
     },
     {
       "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
@@ -298,6 +274,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/95989/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-18T03:00:00Z-hans-kim",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Hans Kim",
+      "start": "2026-12-18T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/353283",
+      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-18T03:30:00Z-craig-conant",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Craig Conant",
@@ -314,6 +298,14 @@
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-JoshOceanThomas_SEA-122026-f1-1080.png"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-19T03:00:00Z-hans-kim",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Hans Kim",
+      "start": "2026-12-19T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/353284",
+      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-19T03:00:00Z-craig-conant",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Craig Conant",
@@ -328,6 +320,22 @@
       "start": "2026-12-19T05:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/360840",
       "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-19T05:45:00Z-hans-kim",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Hans Kim",
+      "start": "2026-12-19T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/353286",
+      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-20T03:00:00Z-hans-kim",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Hans Kim",
+      "start": "2026-12-20T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/353285",
+      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-20T03:00:00Z-craig-conant",
@@ -496,6 +504,14 @@
       "start": "2027-01-14T20:00:00",
       "url": "https://www.eventbrite.com/e/comedy-show-ahamed-weinberg-jan-14th-thursday-at-8pm-tickets-2003479587378",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/LaughsCC-Eventbrite-AhamedWeinberg_SEA-01142027-1080.png"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-15T03:30:00Z-grace-and-mamrie-present-this-might-get-weird",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Grace and Mamrie present “This Might Get Weird\"",
+      "start": "2027-01-15T03:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389380",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94116/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-15 18:00:00-comedy-show-learnmore-jonasi-8211-jan-15th-038-16th-at-laugh",
