@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T15:00:32.355Z",
+  "fetchedAt": "2026-12-06T23:50:11.086Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
@@ -8,14 +8,6 @@
       "start": "2026-12-06T19:00:00",
       "url": "https://www.eventbrite.com/e/comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-severeid-tickets-2004085736386",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/banner-dopamine-dealers-jan27-1080.png"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-06T22:00:00Z-shrek-christmas-drag-brunch",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Shrek Christmas Drag Brunch",
-      "start": "2026-12-06T22:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/395183",
-      "image": "https://files.seatengine.com/talent/headshots/photos/97834/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-07T03:00:00Z-craig-robinson",
