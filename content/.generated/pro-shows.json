@@ -1,30 +1,6 @@
 {
-  "fetchedAt": "2026-12-05T23:43:01.716Z",
+  "fetchedAt": "2026-12-06T05:10:16.858Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-06T03:00:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-06T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363336",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-06T03:00:00Z-craig-robinson",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Robinson",
-      "start": "2026-12-06T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/370033",
-      "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-06T03:30:00Z-aaron-weber",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Aaron Weber",
-      "start": "2026-12-06T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/359843",
-      "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
-    },
     {
       "id": "emerald-city-comedy-club-2026-12-06T05:30:00Z-craig-robinson",
       "clubSlug": "emerald-city-comedy-club",
@@ -34,20 +10,20 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/85718/full/data"
     },
     {
-      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Michael Blackson",
-      "start": "2026-12-06T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/363338",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
-    },
-    {
       "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-aaron-weber",
       "clubSlug": "tacoma-comedy-club",
       "title": "Aaron Weber",
       "start": "2026-12-06T05:45:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/359845",
       "image": "https://files.seatengine.com/talent/headshots/photos/52836/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-06T05:45:00Z-michael-blackson",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Michael Blackson",
+      "start": "2026-12-06T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/363338",
+      "image": "https://files.seatengine.com/talent/headshots/photos/76194/full/data"
     },
     {
       "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
