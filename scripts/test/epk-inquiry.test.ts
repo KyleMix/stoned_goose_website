@@ -18,6 +18,8 @@
 //     inquiry is a success even when every sender is down, and the cron retry
 //     finishes it later. Unsaved and undelivered is the only 502.
 //
+// Needs Node 22 or later (node:sqlite). CI runs on 22.
+//
 // Run: npm test
 
 import { readFileSync } from "node:fs";
@@ -292,9 +294,13 @@ async function fakeD1(opts: { failInsert?: boolean } = {}) {
   // node:sqlite prints an experimental warning on load. Not ours to fix.
   const listeners = process.listeners("warning");
   process.removeAllListeners("warning");
-  const { DatabaseSync } = (await import("node:sqlite")) as unknown as {
+  const sqlite = (await import("node:sqlite").catch(() => null)) as unknown as {
     DatabaseSync: new (path: string) => SqliteDb;
-  };
+  } | null;
+  if (!sqlite) {
+    throw new Error(`the delivery tests need node:sqlite (Node 22 or later); this is Node ${process.versions.node}`);
+  }
+  const { DatabaseSync } = sqlite;
   for (const l of listeners) process.on("warning", l);
   const raw = new DatabaseSync(":memory:");
   raw.exec(readFileSync("migrations/0001_epk_inquiries.sql", "utf8"));
