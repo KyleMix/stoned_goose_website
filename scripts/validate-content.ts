@@ -327,10 +327,9 @@ const singletons: Record<string, z.ZodTypeAny> = {
             eyebrow: line,
             heading: line,
             body: line,
-            items: point.min(1),
-            sendsHeading: line,
-            sends: lines,
-            sendsNote: line,
+            groups: z
+              .array(z.object({ heading: line, items: point.min(1) }).strict())
+              .min(1),
             startNote: line,
             taxNote: line,
           })
@@ -338,7 +337,19 @@ const singletons: Record<string, z.ZodTypeAny> = {
         personalize: z
           .object({ eyebrow: line, heading: line, body: line, items: lines, note: line })
           .strict(),
-        howItWorks: z.object({ eyebrow: line, heading: line, steps: lines }).strict(),
+        howItWorks: z
+          .object({
+            eyebrow: line,
+            heading: line,
+            steps: z
+              .array(
+                z
+                  .object({ title: line, body: line, list: opt(z.array(line)), note: opt(str) })
+                  .strict(),
+              )
+              .min(1),
+          })
+          .strict(),
         builder: z
           .object({
             eyebrow: line,

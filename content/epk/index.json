@@ -44,49 +44,85 @@
   "includes": {
     "eyebrow": "The Base Kit",
     "heading": "What you get",
-    "body": "Send us what you already have. We turn it into a finished kit that is hosted, shareable and working for you.",
-    "items": [
+    "body": "Send us what you already have. We turn it into a finished kit that is hosted, shareable and working to get you booked.",
+    "groups": [
       {
-        "title": "Your own EPK page",
-        "body": "A page on stonedgooseproductions.com that looks right on a phone or a laptop. Hosting is free for the first year."
+        "heading": "Your page",
+        "items": [
+          {
+            "title": "Your own EPK page",
+            "body": "On stonedgooseproductions.com, built for phones and laptops. Hosting is free for the first year."
+          },
+          {
+            "title": "Personalized to you",
+            "body": "Your color scheme, your type, your wording, laid out the way you want."
+          },
+          {
+            "title": "Your videos, hosted",
+            "body": "Unlisted on the Stoned Goose YouTube channel and playing right on your page."
+          },
+          {
+            "title": "Contact and booking block",
+            "body": "Your booking email and socials, right where a booker looks for them."
+          },
+          {
+            "title": "A clean link preview",
+            "body": "A custom share image, so your link looks sharp in a text or a DM."
+          }
+        ]
       },
       {
-        "title": "A spot on our booker list",
-        "body": "We add you to the EPK list we send to bookers and managers looking to fill spots and festivals."
+        "heading": "Your files",
+        "items": [
+          {
+            "title": "One-sheet PDF",
+            "body": "Your act on one printable page, in your zip and as a download on your page."
+          },
+          {
+            "title": "Bio in two lengths",
+            "body": "We tighten the bio you send into a short version and a long one. Bookers ask for both."
+          },
+          {
+            "title": "QR code",
+            "body": "Points to your EPK. Put it on flyers, business cards and festival forms."
+          },
+          {
+            "title": "One organized zip",
+            "body": "Photos, bios, credits and your one-sheet, named and sorted for one download."
+          }
+        ]
       },
       {
-        "title": "Personalized to you",
-        "body": "Your color scheme, your type, your wording, laid out the way you want."
+        "heading": "Getting you booked",
+        "items": [
+          {
+            "title": "A spot on our booker list",
+            "body": "We send our EPK list to bookers and managers looking to fill spots and festivals."
+          },
+          {
+            "title": "Festival heads-ups",
+            "body": "We email you upcoming festivals worth submitting to."
+          },
+          {
+            "title": "A ready-to-send pitch email",
+            "body": "A short template with your link, for cold-emailing bookers."
+          }
+        ]
       },
       {
-        "title": "One-sheet PDF",
-        "body": "Your act on one printable page. It comes in your zip and as a download link on your EPK page."
-      },
-      {
-        "title": "One organized zip",
-        "body": "Photos, bio, credits and your one-sheet, named and sorted, so a booker gets everything in one download."
-      },
-      {
-        "title": "Your videos, hosted",
-        "body": "Uploaded unlisted to the Stoned Goose YouTube channel and playing right on your page."
-      },
-      {
-        "title": "One round of fixes",
-        "body": "See it, tell us what to change, and we change it."
-      },
-      {
-        "title": "Done in 5 days",
-        "body": "Delivered 5 days after your files arrive."
+        "heading": "The service",
+        "items": [
+          {
+            "title": "Done in 5 days",
+            "body": "Delivered 5 days after your files arrive."
+          },
+          {
+            "title": "One round of fixes",
+            "body": "See it, tell us what to change, and we change it."
+          }
+        ]
       }
     ],
-    "sendsHeading": "What you send",
-    "sends": [
-      "Photos",
-      "Videos and clips",
-      "A bio you write yourself",
-      "Credits, quotes, and links"
-    ],
-    "sendsNote": "We organize all of it into the kit. There is no charge for anything you provide. We charge only for work we produce.",
     "startNote": "Work begins January 1, 2027.",
     "taxNote": "All prices are before sales tax. Every add-on can be ordered alone, without the Base Kit."
   },
@@ -105,14 +141,31 @@
   },
   "howItWorks": {
     "eyebrow": "How it works",
-    "heading": "Inquiry first. Invoice second.",
+    "heading": "Four steps to a finished kit",
     "steps": [
-      "Build your kit below and send the inquiry.",
-      "We follow up by email or a call, your pick.",
-      "We send an invoice.",
-      "Your kit is booked when payment goes through.",
-      "You get the intake form to send your files.",
-      "We build it and deliver."
+      {
+        "title": "Send the inquiry",
+        "body": "Build your kit below and send it. We follow up by email or a call, your pick."
+      },
+      {
+        "title": "Book it",
+        "body": "We send an invoice. Your kit is booked once payment goes through. Nothing is charged on this site."
+      },
+      {
+        "title": "Send your files",
+        "body": "You get an intake form for what you already have:",
+        "list": [
+          "Photos",
+          "Videos and clips",
+          "Your bio, or add a bio written for you",
+          "Credits, quotes, and links"
+        ],
+        "note": "No charge for anything you provide."
+      },
+      {
+        "title": "We build it",
+        "body": "Your kit is delivered 5 days after your files arrive. You get one round of fixes, then it goes live and onto our booker list."
+      }
     ]
   },
   "builder": {
@@ -127,7 +180,7 @@
       },
       "photos": {
         "heading": "Photos",
-        "hint": "Need new photos? Pick one session.",
+        "hint": "Need new photos? Pick one session. Already have photos? We can retouch them.",
         "notes": [
           "Headshot sessions happen on a monthly shoot day. We confirm the date at follow-up."
         ]
@@ -256,7 +309,7 @@
       },
       {
         "q": "What do I send?",
-        "a": "Any photos, videos, and clips you have, and a bio you write. We organize it all at no extra charge."
+        "a": "Any photos, videos, and clips you have, and your bio. No bio yet? Add a bio written for you. We organize it all at no extra charge."
       },
       {
         "q": "Where does my EPK live, and who sees it?",

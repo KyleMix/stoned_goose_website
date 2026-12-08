@@ -142,6 +142,10 @@ function errorsOf(raw: unknown): string[] {
     375,
     "Base Kit and extras add up",
   );
+  eq(total({ "photo-retouch": 3 }), 30, "retouching your own photos is $10 each, no session needed");
+  eq(total({ "youtube-thumbnails": 2 }), 40, "YouTube thumbnails are $20 each");
+  eq(total({ "bio-from-scratch": 1, "social-banners": 1 }), 70, "bio written for you $40 plus banner set $30");
+  eq(checkSelection({ "photo-retouch": 2 }, epkMenu).ok, true, "retouching your own photos needs no session");
   eq(total({}), 0, "nothing picked is $0");
   eq(total({ "live-music-session": 1, refresh: 1 }), 0, "unavailable and info items are never priced");
 }

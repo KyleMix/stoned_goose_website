@@ -100,7 +100,7 @@ export default function EpkPage() {
         </div>
       </Surface>
 
-      {/* 3. What the Base Kit includes, and what the act sends */}
+      {/* 3. What the Base Kit includes, in groups, with the price */}
       <Surface
         tone="tuxedo"
         as="section"
@@ -108,52 +108,47 @@ export default function EpkPage() {
         className="section-y border-b border-smoke"
       >
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-8">
               <p className="t-eyebrow">{c.includes.eyebrow}</p>
               <h2 id="epk-includes" className="t-headline display-2 mt-4">
                 {c.includes.heading}
               </h2>
               <p className="t-body mt-6 max-w-2xl text-base md:text-lg">{c.includes.body}</p>
-              <ul className="mt-10 grid gap-x-10 gap-y-8 border-t border-smoke pt-8 sm:grid-cols-2">
-                {c.includes.items.map((item) => (
-                  <li key={item.title}>
-                    <h3 className="t-subhead text-lg">{item.title}</h3>
-                    <p className="t-body mt-2 text-base">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="space-y-8 lg:col-span-4">
-              {epkBaseKit ? (
-                <div className="border border-accent-gold p-8">
-                  <p className="t-eyebrow">{c.hero.priceLead}</p>
-                  <p className="t-headline display-1 mt-2">{formatUsd(epkBaseKit.price)}</p>
-                  <p className="t-fine mt-1 text-sm">{c.hero.priceTrail}</p>
-                  <div className="mt-6">
-                    <BuildCta label={c.hero.cta} cta="epk-includes-build" full />
-                  </div>
+            {epkBaseKit ? (
+              <div className="border border-accent-gold p-8 lg:col-span-4">
+                <p className="t-eyebrow">{c.hero.priceLead}</p>
+                <p className="t-headline display-1 mt-2">{formatUsd(epkBaseKit.price)}</p>
+                <p className="t-fine mt-1 text-sm">{c.hero.priceTrail}</p>
+                <div className="mt-6">
+                  <BuildCta label={c.hero.cta} cta="epk-includes-build" full />
                 </div>
-              ) : null}
-              <div className="border border-smoke p-8">
-                <h3 className="t-subhead text-lg">{c.includes.sendsHeading}</h3>
-                <ul className="mt-4 space-y-2">
-                  {c.includes.sends.map((item) => (
-                    <li key={item} className="flex items-baseline gap-3">
-                      <span aria-hidden className="text-smoke">
-                        /
-                      </span>
-                      <span className="t-body text-base">{item}</span>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 border-l border-t border-smoke sm:grid-cols-2 lg:grid-cols-4">
+            {c.includes.groups.map((group) => (
+              <div key={group.heading} className="border-b border-r border-smoke p-6 md:p-8">
+                <h3 className="t-eyebrow">{group.heading}</h3>
+                <ul className="mt-6 space-y-6">
+                  {group.items.map((item) => (
+                    <li key={item.title}>
+                      <p className="t-subhead text-base">{item.title}</p>
+                      <p className="t-body mt-2 text-sm md:text-base">{item.body}</p>
                     </li>
                   ))}
                 </ul>
-                <p className="t-body mt-4 text-sm">{c.includes.sendsNote}</p>
               </div>
-              <UntilDate date={epkConfig.workStartDate} shownAtBuild={startShown}>
-                <p className="t-subhead text-lg">{c.includes.startNote}</p>
-              </UntilDate>
-              <p className="t-fine text-sm">{c.includes.taxNote}</p>
-            </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+            <UntilDate date={epkConfig.workStartDate} shownAtBuild={startShown}>
+              <p className="t-subhead text-lg">{c.includes.startNote}</p>
+            </UntilDate>
+            <p className="t-fine text-sm">{c.includes.taxNote}</p>
           </div>
         </div>
       </Surface>
@@ -200,13 +195,29 @@ export default function EpkPage() {
           <h2 id="epk-how" className="t-headline display-2 mt-4">
             {c.howItWorks.heading}
           </h2>
-          <ol className="mt-12 grid grid-cols-1 border-l border-t border-smoke sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-12 grid grid-cols-1 border-l border-t border-smoke sm:grid-cols-2 lg:grid-cols-4">
             {c.howItWorks.steps.map((step, i) => (
-              <li key={step} className="flex flex-col gap-4 border-b border-r border-smoke p-8">
+              <li key={step.title} className="flex flex-col border-b border-r border-smoke p-6 md:p-8">
                 <span aria-hidden className="t-headline display-3">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="t-body text-base md:text-lg">{step}</span>
+                <h3 className="t-subhead mt-4 text-lg">{step.title}</h3>
+                <p className="t-body mt-3 text-base">{step.body}</p>
+                {"list" in step && step.list?.length ? (
+                  <ul className="mt-3 space-y-1">
+                    {step.list.map((item) => (
+                      <li key={item} className="flex items-baseline gap-3">
+                        <span aria-hidden className="text-smoke">
+                          /
+                        </span>
+                        <span className="t-body text-base">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {"note" in step && step.note ? (
+                  <p className="t-fine mt-3 text-sm">{step.note}</p>
+                ) : null}
               </li>
             ))}
           </ol>

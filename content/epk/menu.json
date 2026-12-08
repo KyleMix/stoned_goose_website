@@ -4,7 +4,7 @@
       "id": "base-kit",
       "group": "kit",
       "name": "Base Kit",
-      "description": "Your own EPK page on the Stoned Goose website, a spot on the EPK list we send to bookers and managers, a one-sheet PDF, and one organized zip. Personalized to your look. One round of fixes and free hosting for the first year.",
+      "description": "Your own EPK page on the Stoned Goose website, personalized to your look, and a spot on the EPK list we send to bookers and managers. Plus a one-sheet PDF, your bio in two lengths, a QR code, a pitch email template, festival heads-ups, and one organized zip. One round of fixes and free hosting for the first year.",
       "price": 100,
       "input": "checkbox",
       "available": true,
@@ -59,6 +59,19 @@
       "selectable": true
     },
     {
+      "id": "photo-retouch",
+      "group": "photos",
+      "name": "Retouch your photos",
+      "description": "Retouching on photos you already have.",
+      "price": 10,
+      "input": "quantity",
+      "unit": "each",
+      "min": 0,
+      "max": 10,
+      "available": true,
+      "selectable": true
+    },
+    {
       "id": "filmed-set-1cam",
       "group": "video",
       "name": "Filmed Set, 1 camera",
@@ -100,6 +113,39 @@
       "name": "Sizzle reel",
       "description": "A 60 to 90 second highlight video: your best moments cut together fast, so a booker gets your act in about a minute. Cut from your footage.",
       "price": 125,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "youtube-thumbnails",
+      "group": "video",
+      "name": "YouTube thumbnail",
+      "description": "A custom thumbnail for one of your videos, matched to your kit.",
+      "price": 20,
+      "input": "quantity",
+      "unit": "each",
+      "min": 0,
+      "max": 10,
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "bio-from-scratch",
+      "group": "extras",
+      "name": "Bio written for you",
+      "description": "No bio yet? We write it from a short interview with you, in a short and a long version.",
+      "price": 40,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "social-banners",
+      "group": "extras",
+      "name": "Social banner set",
+      "description": "Banner graphics sized for Instagram, Facebook and YouTube, matched to your kit.",
+      "price": 30,
       "input": "checkbox",
       "available": true,
       "selectable": true
