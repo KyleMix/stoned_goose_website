@@ -5,14 +5,17 @@
 //   1. Save first. Every valid inquiry is written to D1 (EPK_DB, table
 //      epk_inquiries, migrations/0001_epk_inquiries.sql) before any email goes
 //      out, so the database is the record even when every sender is down.
-//   2. Optional, off for now: Cloudflare Email Service (EPK_EMAIL, Workers
-//      Paid only) sends two emails, the notification to EPK_INQUIRY_TO,
+//   2. Direct senders send two emails: the notification to EPK_INQUIRY_TO,
 //      replying to the performer, and the confirmation to the performer,
-//      replying to us. Both from EPK_FROM. Without the binding this step is
-//      skipped.
+//      replying to us. Both from EPK_FROM. Each email tries, in order:
+//        - Cloudflare Email Service (EPK_EMAIL binding, Workers Paid only;
+//          not configured), then
+//        - Resend (RESEND_API_KEY secret, free tier). Each email carries an
+//          idempotency key, so a retry never sends one Resend already sent.
+//      A sender that is not configured is skipped.
 //   3. formsubmit.co sends whatever is still owed: one post sends the
 //      notification, and its autoresponse sends the confirmation if that is
-//      still owed. If Cloudflare sent the notification but not the
+//      still owed. If a direct sender sent the notification but not the
 //      confirmation, we get the notification twice. That is the price of the
 //      performer hearing back.
 //   4. Whatever is still owed is retried by the cron trigger (wrangler.jsonc,
@@ -35,8 +38,10 @@ export type EpkEnv = {
   EPK_RATE_LIMITER?: RateLimit;
   /** D1 database holding every inquiry. Without it nothing is saved or retried. */
   EPK_DB?: D1Database;
-  /** Cloudflare Email Service binding (Workers Paid). Without it formsubmit sends everything. */
+  /** Cloudflare Email Service binding (Workers Paid). Not configured. */
   EPK_EMAIL?: SendEmail;
+  /** Resend API key. A Worker secret (never in wrangler.jsonc), set in the dashboard. */
+  RESEND_API_KEY?: string;
 };
 
 export type EpkDeps = {
@@ -71,6 +76,8 @@ export type InquiryRecord = {
 // nothing. A post that times out may still be delivered by formsubmit, and the
 // retry then sends a duplicate: better than none.
 const RELAY_TIMEOUT_MS = 25_000;
+const RESEND_TIMEOUT_MS = 10_000;
+export const RESEND_URL = "https://api.resend.com/emails";
 const MINUTE = 60 * 1000;
 
 /** Total delivery attempts, the first one included, before a send is marked gave-up. */
@@ -238,13 +245,18 @@ function errorCode(err: unknown): string {
   return (err as Error | null)?.name || "Error";
 }
 
-async function sendCloudflare(
-  env: EpkEnv,
-  message: { to: string; replyTo: string; subject: string; text: string },
-): Promise<Sent> {
-  if (!env.EPK_EMAIL) return { ok: false, code: "no-binding" };
+type Message = { to: string; replyTo: string; subject: string; text: string };
+
+/** EPK_FROM, when it is a bare address. Direct senders need it. */
+function sender(env: EpkEnv): string | null {
   const from = env.EPK_FROM?.trim() ?? "";
-  if (!ADDRESS_RE.test(from)) return { ok: false, code: "no-sender" };
+  return ADDRESS_RE.test(from) ? from : null;
+}
+
+async function sendCloudflare(env: EpkEnv, message: Message): Promise<Sent> {
+  if (!env.EPK_EMAIL) return { ok: false, code: "no-binding" };
+  const from = sender(env);
+  if (!from) return { ok: false, code: "no-sender" };
   try {
     await env.EPK_EMAIL.send({
       from: { email: from, name: epkCopy.email.signature },
@@ -256,6 +268,46 @@ async function sendCloudflare(
     return { ok: true };
   } catch (err) {
     return { ok: false, code: errorCode(err) };
+  }
+}
+
+async function sendResend(
+  env: EpkEnv,
+  message: Message,
+  idempotencyKey: string,
+  deps: EpkDeps,
+): Promise<Sent> {
+  const key = env.RESEND_API_KEY?.trim() ?? "";
+  if (!key) return { ok: false, code: "resend-no-key" };
+  const from = sender(env);
+  if (!from) return { ok: false, code: "no-sender" };
+  try {
+    const res = await deps.fetch(RESEND_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        // Resend sends nothing twice for one key (24 hours), so a retry after
+        // a timeout that was in fact delivered does not duplicate the email.
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({
+        from: `${epkCopy.email.signature} <${from}>`,
+        to: [message.to],
+        reply_to: message.replyTo,
+        subject: message.subject,
+        text: message.text,
+      }),
+      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
+    });
+    if (res.ok) return { ok: true };
+    // Resend's error `name` is a fixed code (validation_error and the like),
+    // never message content, so it is safe to log.
+    const reply = (await res.json().catch(() => null)) as { name?: unknown } | null;
+    const name = typeof reply?.name === "string" ? `:${reply.name.slice(0, 60)}` : "";
+    return { ok: false, code: `resend-${res.status}${name}` };
+  } catch (err) {
+    return { ok: false, code: `resend-${errorCode(err)}` };
   }
 }
 
@@ -320,26 +372,37 @@ export async function deliver(
   if (!to) {
     errors.push("no-recipient");
   } else {
-    const cloudflare = Boolean(env.EPK_EMAIL);
-    if (cloudflare && next.notify === "pending") {
-      const r = await sendCloudflare(env, {
+    // Direct senders, in order. One that is not configured is skipped.
+    const direct: ((m: Message, key: string) => Promise<Sent>)[] = [];
+    if (env.EPK_EMAIL) direct.push((m) => sendCloudflare(env, m));
+    if (env.RESEND_API_KEY?.trim()) direct.push((m, key) => sendResend(env, m, key, deps));
+
+    const sendDirect = async (kind: "notify" | "confirm", m: Message): Promise<boolean> => {
+      for (const send of direct) {
+        const r = await send(m, `epk-${rec.id}-${kind}`);
+        if (r.ok) return true;
+        errors.push(`${kind}:${r.code}`);
+      }
+      return false;
+    };
+
+    if (next.notify === "pending" && direct.length > 0) {
+      const sent = await sendDirect("notify", {
         to,
         replyTo: inquiry.email,
         subject: `${epkCopy.email.notificationSubject}: ${inquiry.actName}`,
         text: notificationText(inquiry, epkCopy, epkConfig),
       });
-      if (r.ok) next.notify = "sent";
-      else errors.push(`notify:${r.code}`);
+      if (sent) next.notify = "sent";
     }
-    if (cloudflare && next.confirm === "pending") {
-      const r = await sendCloudflare(env, {
+    if (next.confirm === "pending" && direct.length > 0) {
+      const sent = await sendDirect("confirm", {
         to: inquiry.email,
         replyTo: to,
         subject: epkCopy.email.confirmationSubject,
         text: confirmationText(inquiry, epkCopy, epkConfig, rec.createdAt),
       });
-      if (r.ok) next.confirm = "sent";
-      else errors.push(`confirm:${r.code}`);
+      if (sent) next.confirm = "sent";
     }
     if (next.notify === "pending" || next.confirm === "pending") {
       const r = await sendFormsubmit(next, to, next.confirm === "pending", deps);

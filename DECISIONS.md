@@ -138,11 +138,14 @@ formsubmit.co went down (Cloudflare 521 on every path), came back, then slowed t
 - Every valid inquiry is saved to D1 (`stonedgoose-epk`, `migrations/0001_epk_inquiries.sql`) before any email. Saved means the performer sees success at once.
 - The emails go out after the response (`ctx.waitUntil`), through formsubmit, with a 25 second timeout. A slow formsubmit no longer shows as a failure.
 - A 5-minute cron retries what is still owed, backing off to once a day, 8 attempts in all, then `gave-up`. Rows hold a 10-minute lease while being delivered so two runs never send the same inquiry. A formsubmit post that times out but was delivered anyway gets sent again on retry: a duplicate notification is preferred over a lost one.
-- Free plan only: the owner does not want to pay for anything now. Cloudflare Email Service (Workers Paid) was built and tested as the main sender, then left unconfigured. The code uses it when the `EPK_EMAIL` binding and `EPK_FROM` are present; SERVER_DEPLOYMENT.md has the steps.
-- New copy: `email.confirmationSubject`, used only by the Cloudflare sender.
+- Free plan only: the owner does not want to pay for anything now. Cloudflare Email Service (Workers Paid) was built and tested as a sender, then left unconfigured. The code uses it when the `EPK_EMAIL` binding is present; SERVER_DEPLOYMENT.md has the steps.
+- Resend added as the main sender (owner approved the new service and its secret). After the save-first change went live, formsubmit answered every relay from the Worker with 429 or a timeout, so leads were saved but no email reached anyone. Resend is free (3,000 a month, 100 a day), sends from our own domain, and takes an idempotency key per email, so retries cannot duplicate. formsubmit stays as the backup.
+- `RESEND_API_KEY` is a Worker secret set in the dashboard, never in the repo. `EPK_FROM` is `epk@stonedgooseproductions.com`, a send-only address.
+- New copy: `email.confirmationSubject`, the subject of the performer's confirmation when a direct sender sends it.
 - Logs and `last_error` carry the inquiry id and error codes only.
 
 ### Deferred, needs the owner
 
 - **Retention.** Inquiries stay in D1 until deleted. No purge is scheduled; pick a window if you want one.
-- **formsubmit is still the single sender.** If it stays down for more than two days, rows reach `gave-up` and only the D1 console shows them. Check the console after any outage.
+- **Resend setup** (SERVER_DEPLOYMENT.md, "Resend setup, one time"): account, domain DNS records, API key, then the `RESEND_API_KEY` secret. Until then formsubmit is the only sender.
+- **If both senders stay down for more than two days,** rows reach `gave-up` and only the D1 console shows them.

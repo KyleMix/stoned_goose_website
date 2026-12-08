@@ -303,7 +303,7 @@ called from a sync script. Decide before wiring.
 
 All forms route through `components/contact-form.tsx`, which posts to `formsubmit.co/ajax/${site.contact.email}`. A hidden `_honey` field acts as the spam honeypot.
 
-The exception is the /epk inquiry form (`components/epk/inquiry-form.tsx`). It posts to `/api/epk-inquiry` on the Worker, which re-checks and re-prices the kit server side, saves the inquiry to D1, and emails it through formsubmit, retrying if formsubmit is down. See SERVER_DEPLOYMENT.md, "EPK inquiry endpoint".
+The exception is the /epk inquiry form (`components/epk/inquiry-form.tsx`). It posts to `/api/epk-inquiry` on the Worker, which re-checks and re-prices the kit server side, saves the inquiry to D1, and emails it through Resend, with formsubmit as the backup and retries if both are down. See SERVER_DEPLOYMENT.md, "EPK inquiry endpoint".
 
 ## Lighthouse
 

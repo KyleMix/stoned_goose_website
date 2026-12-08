@@ -26,11 +26,20 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // Where EPK inquiry notifications are sent, through formsubmit.co. Not a
-  // secret: formsubmit puts it in the request URL. Change it here: a
+  // EPK inquiry email addresses. Neither is a secret. Change them here: a
   // dashboard value is overwritten by the next `wrangler deploy`.
+  //   EPK_INQUIRY_TO: where notifications go (also formsubmit's form address).
+  //   EPK_FROM: what Resend sends both emails from. Its domain must be
+  //     verified in Resend. Replies go to the performer (notification) or to
+  //     EPK_INQUIRY_TO (confirmation), so it needs no inbox of its own.
+  //
+  // Secret, not here: RESEND_API_KEY, set in the Cloudflare dashboard
+  // (Worker, Settings, Variables and Secrets, type Secret) or with
+  // `npx wrangler secret put RESEND_API_KEY`. Deploys keep it. Without it the
+  // Worker skips Resend and formsubmit sends everything.
   "vars": {
-    "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com"
+    "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com",
+    "EPK_FROM": "epk@stonedgooseproductions.com"
   },
 
   // Every EPK inquiry is saved here before any email goes out. Schema:
@@ -47,9 +56,8 @@
 
   // Cloudflare Email Service is not configured: it needs the Workers Paid
   // plan, and the owner is staying on the free plan for now. To turn it on
-  // later, see SERVER_DEPLOYMENT.md, "EPK inquiry endpoint": add a
-  // `send_email` binding named EPK_EMAIL and a `vars.EPK_FROM` sender. The
-  // Worker already uses them when they are present.
+  // later, add a `send_email` binding named EPK_EMAIL (SERVER_DEPLOYMENT.md,
+  // "EPK inquiry endpoint"). The Worker tries it before Resend when present.
 
   // Retries saved EPK inquiries whose emails did not all go out
   // (worker/epk-delivery.ts): every 5 minutes, backing off per inquiry.

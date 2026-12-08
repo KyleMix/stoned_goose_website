@@ -551,6 +551,91 @@ async function runDelivery() {
     eq([sent.length, rows()[0]?.notify_status, rows()[0]?.confirm_status], [1, "sent", "sent"], "then delivery finishes in the background");
   }
 
+  // Resend: the free direct sender. Both emails go through it, formsubmit is
+  // not touched, and each email carries a stable idempotency key.
+  {
+    type Call = { url: string; init: RequestInit };
+    const routed = (resend: (body: Record<string, unknown>) => Response, formsubmit: Response | (() => Response)) => {
+      const calls: Call[] = [];
+      let t = T0;
+      const deps: EpkDeps = {
+        now: () => t,
+        newId: () => "inq-r",
+        fetch: async (url, init) => {
+          calls.push({ url, init });
+          if (url === "https://api.resend.com/emails") return resend(JSON.parse(String(init.body)));
+          return typeof formsubmit === "function" ? formsubmit() : formsubmit.clone();
+        },
+      };
+      return { calls, deps, at: (ms: number) => (t = ms) };
+    };
+    const ok = () => new Response(JSON.stringify({ id: "r1" }), { status: 200 });
+    const fsOk = () => new Response(JSON.stringify({ success: "true" }), { status: 200 });
+    const RESEND = (db: D1Database): EpkEnv => ({ ...ENV, EPK_FROM: "epk@example.com", EPK_DB: db, RESEND_API_KEY: "re_test" });
+
+    resetEpkRateLimit();
+    let d = await fakeD1();
+    let r = routed(ok, fsOk);
+    eq((await handleEpkInquiry(post(VALID), RESEND(d.db), r.deps)).status, 200, "resend: accepted");
+    eq(r.calls.map((c) => c.url), ["https://api.resend.com/emails", "https://api.resend.com/emails"], "resend: two emails, formsubmit untouched");
+    const [n, c] = r.calls.map((x) => ({ headers: x.init.headers as Record<string, string>, body: JSON.parse(String(x.init.body)) as Record<string, unknown> }));
+    eq(n?.headers.Authorization, "Bearer re_test", "resend: the API key goes in the Authorization header");
+    eq([n?.headers["Idempotency-Key"], c?.headers["Idempotency-Key"]], ["epk-inq-r-notify", "epk-inq-r-confirm"], "resend: one idempotency key per email");
+    eq([n?.body.from, n?.body.to, n?.body.reply_to, n?.body.subject], ["Stoned Goose Productions <epk@example.com>", ["inbox@example.com"], "pat@example.com", "EPK inquiry: Pat Example Comedy"], "resend: notification to us, replying to the performer");
+    eq(String(n?.body.text).includes("Estimated total, before sales tax: $175"), true, "resend: notification carries the server estimate");
+    eq([c?.body.to, c?.body.reply_to, c?.body.subject], [["pat@example.com"], "inbox@example.com", "We got your EPK inquiry"], "resend: confirmation to the performer, replying to us");
+    eq([d.rows()[0]?.notify_status, d.rows()[0]?.confirm_status, d.rows()[0]?.last_error], ["sent", "sent", null], "resend: row marked sent");
+
+    // Domain not verified yet: Resend refuses, formsubmit sends both.
+    resetEpkRateLimit();
+    d = await fakeD1();
+    r = routed(() => new Response(JSON.stringify({ statusCode: 403, name: "validation_error", message: "The stonedgooseproductions.com domain is not verified" }), { status: 403 }), fsOk);
+    await handleEpkInquiry(post(VALID), RESEND(d.db), r.deps);
+    const fsCall = r.calls.find((x) => x.url.startsWith("https://formsubmit.co/"));
+    eq(typeof (JSON.parse(String(fsCall?.init.body)) as Record<string, string>)._autoresponse, "string", "resend refused: formsubmit sends both");
+    eq([d.rows()[0]?.notify_status, d.rows()[0]?.confirm_status], ["sent", "sent"], "resend refused: row still marked sent");
+
+    // Resend sends ours, refuses the performer's: formsubmit's autoresponse covers it.
+    resetEpkRateLimit();
+    d = await fakeD1();
+    r = routed((b) => ((b.to as string[])[0] === "pat@example.com" ? new Response(JSON.stringify({ name: "validation_error" }), { status: 422 }) : ok()), fsOk);
+    await handleEpkInquiry(post(VALID), RESEND(d.db), r.deps);
+    eq(r.calls.filter((x) => x.url.startsWith("https://formsubmit.co/")).length, 1, "resend sent ours only: formsubmit sends the confirmation");
+
+    // Everything down: saved, codes recorded, and the retry reuses the keys.
+    resetEpkRateLimit();
+    d = await fakeD1();
+    let resendUp = false;
+    r = routed(
+      () => (resendUp ? ok() : new Response(JSON.stringify({ name: "internal_server_error", message: "pat@example.com failed" }), { status: 500 })),
+      () => new Response("{}", { status: 429 }),
+    );
+    const env = RESEND(d.db);
+    eq((await handleEpkInquiry(post(VALID), env, r.deps)).status, 200, "resend and formsubmit down: still accepted");
+    eq(
+      d.rows()[0]?.last_error,
+      "notify:resend-500:internal_server_error confirm:resend-500:internal_server_error formsubmit-429",
+      "error codes recorded",
+    );
+    eq(String(d.rows()[0]?.last_error).includes("pat@"), false, "Resend's message text is never recorded");
+    resendUp = true;
+    r.calls.length = 0;
+    r.at(T0 + 6 * MIN);
+    eq(await retryDueInquiries(env, r.deps), { tried: 1, done: 1 }, "the cron retry sends through Resend");
+    eq(
+      r.calls.map((x) => (x.init.headers as Record<string, string>)["Idempotency-Key"]),
+      ["epk-inq-r-notify", "epk-inq-r-confirm"],
+      "the retry reuses each email's idempotency key",
+    );
+
+    // No sender address: Resend is skipped, formsubmit does it all.
+    resetEpkRateLimit();
+    d = await fakeD1();
+    r = routed(ok, fsOk);
+    await handleEpkInquiry(post(VALID), { ...RESEND(d.db), EPK_FROM: "" }, r.deps);
+    eq(r.calls.map((x) => x.url.startsWith("https://formsubmit.co/")), [true], "no EPK_FROM: no Resend call, formsubmit only");
+  }
+
   // Not saved and not delivered: the only failure the performer sees.
   {
     resetEpkRateLimit();

@@ -72,26 +72,57 @@ every field and re-prices the kit from `content/epk/menu.json`. Then
 1. **Saved first.** The inquiry is written to the D1 database
    `stonedgoose-epk` (table `epk_inquiries`) before any email goes out. Once
    it is saved, the performer gets their success screen.
-2. **formsubmit.co sends the emails** after the response, so a slow
-   formsubmit never keeps the performer waiting: the notification to
-   `EPK_INQUIRY_TO`, and the performer's confirmation as its autoresponse.
-3. **Retries.** A cron trigger every 5 minutes retries anything still owed,
+2. **Resend sends the emails** after the response, so a slow sender never
+   keeps the performer waiting: the notification to `EPK_INQUIRY_TO` (reply
+   goes to the performer) and the confirmation to the performer (reply goes
+   to us), both from `EPK_FROM`. Each email carries an idempotency key, so a
+   retry never sends one twice.
+3. **formsubmit.co is the backup.** Whatever Resend could not send goes
+   through formsubmit: the notification, plus the confirmation as its
+   autoresponse if that is still owed.
+4. **Retries.** A cron trigger every 5 minutes retries anything still owed,
    backing off from 5 minutes to a day, 8 attempts in all (about two days),
    then marks it `gave-up`. The row stays in D1 either way.
 
 If the inquiry cannot be saved (D1 down), the emails are sent while the
 performer waits, and they see an error only if ours failed.
 
-All of this runs on the Workers free plan.
+Cost: nothing. D1, the cron and the rate limiter are on the Workers free
+plan. Resend's free tier is 3,000 emails a month and 100 a day; each inquiry
+is two emails.
 
-Configuration, all in `wrangler.jsonc`:
+Configuration:
 
 | Setting | What it is |
 | :--- | :--- |
-| `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it here and redeploy. |
+| `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it in `wrangler.jsonc` and redeploy. |
+| `vars.EPK_FROM` | Sender for both emails, `epk@stonedgooseproductions.com`. Its domain must be verified in Resend. Needs no inbox: replies go elsewhere. |
+| `RESEND_API_KEY` | **Secret**, not in `wrangler.jsonc`. Set it in the Cloudflare dashboard (below). Deploys keep it. Without it, formsubmit sends everything. |
 | `d1_databases[EPK_DB]` | D1 database `stonedgoose-epk`. Schema in `migrations/`; apply new ones with `npx wrangler d1 migrations apply stonedgoose-epk --remote`. |
 | `triggers.crons` | `*/5 * * * *`, the retry run (`scheduled` in `worker/index.ts`). |
 | `ratelimits[EPK_RATE_LIMITER]` | Cloudflare rate limiting binding, 5 inquiries per IP per 60 seconds. `namespace_id` (currently `1001`) must be unique among rate limiters in the Cloudflare account. If the binding is missing, the Worker falls back to a weaker per-instance limit. |
+
+**Resend setup, one time:**
+
+1. Sign up at resend.com (free plan, no card).
+2. **Domains, Add Domain:** `stonedgooseproductions.com`. Resend lists DNS
+   records: a DKIM TXT record at `resend._domainkey`, and an MX and an SPF
+   TXT record on the `send` subdomain. If Resend offers to add them to
+   Cloudflare for you, accept. Otherwise add each one in Cloudflare (DNS,
+   Records) exactly as shown, with the proxy off (grey cloud). None of them
+   touches the root MX or the root SPF record, so Microsoft 365 mail is
+   unaffected. Click Verify in Resend once they are in.
+3. **API Keys, Create API Key:** permission "Sending access", domain
+   `stonedgooseproductions.com`. Copy the key (it starts `re_`). Resend shows
+   it once.
+4. **Cloudflare dashboard:** Workers & Pages, `stonedgoosewebsite`, Settings,
+   Variables and Secrets, Add. Type **Secret**, name `RESEND_API_KEY`, value
+   the key. Deploy. Never put the key in `wrangler.jsonc` or in the repo.
+5. Send a test inquiry from the live /epk page. Both emails should arrive
+   within a minute, from `Stoned Goose Productions <epk@stonedgooseproductions.com>`.
+
+Until steps 2 to 4 are done, Resend is skipped or refused and formsubmit
+carries everything, as before.
 
 formsubmit needs a one-time activation: the first post to a new inbox
 emails an activation link to `EPK_INQUIRY_TO`. Done for
@@ -100,23 +131,16 @@ kyle@stonedgooseproductions.com on 2026-12-08.
 Reading inquiries: Cloudflare dashboard, Storage & Databases, D1,
 `stonedgoose-epk`, Console. For example
 `SELECT created_at, act_name, email, total, notify_status, confirm_status, last_error FROM epk_inquiries ORDER BY created_at DESC LIMIT 20;`.
-`last_error` holds error codes only. Rows are kept until someone deletes them.
-Check here after any formsubmit outage: a `pending` or `gave-up` row is an
-inquiry whose email has not reached you.
+`last_error` holds error codes only (for example `notify:resend-403:validation_error`
+means the Resend domain is not verified). Rows are kept until someone
+deletes them. A `pending` or `gave-up` row is an inquiry whose email has not
+reached you.
 
-**Optional, paid: Cloudflare Email Service as the main sender.** The Worker
-already supports it. With it, Cloudflare sends the notification (reply goes
-to the performer) and the confirmation (reply goes to us) as two real emails,
-and formsubmit only sends what Cloudflare could not. To turn it on:
-
-1. Upgrade to Workers Paid ($5 a month, 3,000 emails included).
-2. Compute, Email Service, Email Sending, Onboard Domain,
-   `stonedgooseproductions.com`. Cloudflare adds its own DNS records on a
-   `cf-bounce` subdomain plus DKIM, and does not touch the root MX.
-3. In `wrangler.jsonc`, add `"EPK_FROM": "epk@stonedgooseproductions.com"` to
-   `vars`, and
-   `"send_email": [{ "name": "EPK_EMAIL", "allowed_sender_addresses": ["epk@stonedgooseproductions.com"] }]`.
-   Deploy, then send a test inquiry.
+**Optional, paid: Cloudflare Email Service.** The Worker also supports it,
+tried before Resend. Needs Workers Paid ($5 a month): upgrade, onboard the
+domain under Compute, Email Service, Email Sending, then add
+`"send_email": [{ "name": "EPK_EMAIL", "allowed_sender_addresses": ["epk@stonedgooseproductions.com"] }]`
+to `wrangler.jsonc`.
 
 Local testing: `npm run dev` serves the page but not the endpoint (there is
 no Worker under `next dev`). To test the full loop, run `npm run build` and
