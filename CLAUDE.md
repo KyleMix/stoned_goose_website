@@ -3,7 +3,7 @@
 ## Stack
 Next.js 15 App Router, static export to /out, TypeScript strict, Tailwind v3, Framer Motion, formsubmit.co for forms. Sveltia CMS at /admin writes JSON under content/.
 
-`worker/index.ts` is a pass-through Worker that hands every request to the static assets. It exists only so `wrangler deploy` does not auto-detect Next.js. It is not a Next adapter and not a place for server logic: anything that renders HTML goes through the export.
+`worker/index.ts` hands every request to the static assets, except `POST /api/epk-inquiry`, which `worker/epk-inquiry.ts` validates, re-prices from `content/epk/menu.json` and relays to formsubmit.co (config in `wrangler.jsonc`: `EPK_INQUIRY_TO`, `EPK_RATE_LIMITER`). It also exists so `wrangler deploy` does not auto-detect Next.js. It is not a Next adapter and never renders HTML: anything that renders HTML goes through the export. Keep Worker code to small JSON endpoints under `/api/`.
 
 ## Run
 - `npm run dev`: local dev

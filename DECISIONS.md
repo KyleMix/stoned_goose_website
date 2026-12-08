@@ -97,3 +97,28 @@ statuses live in CMS_AUDIT.md; this is the why.
 - **Live OAuth login test.** The sandbox cannot reach stonedgoosecms.kylewmixon.workers.dev (network egress denied), so the sign-in loop needs one manual pass after merge: open /admin privately, sign in, save a trivial edit, confirm a content: commit lands and deploys.
 - **ALLOWED_DOMAINS on the auth Worker.** Lives in the Cloudflare dashboard, not the repo. Confirm it lists exactly www.stonedgooseproductions.com (plus one explicit preview hostname if you edit from previews). SERVER_DEPLOYMENT.md now documents why wildcards are risky.
 - **Upcoming-vs-past show filter in the editor.** Sveltia view_filters take static patterns only; date-relative filters are not supported in 0.170.0. Ticket-status filters plus default date sort stand in. Revisit on future Sveltia releases.
+
+
+---
+
+# EPK inquiry page (/epk), 2026-12-08
+
+## Decisions
+
+- The brief said to reuse the open mic sign-up's patterns. That sign-up (and its D1-backed Worker) was retired with the open mic, so the form reuses the site's remaining form primitives (`components/form-field.tsx`, the `_honey` honeypot, formsubmit) instead.
+- Server side is the existing Worker, not a new service: `POST /api/epk-inquiry` validates, recomputes the total from the same `content/epk/menu.json` the page renders, and relays through formsubmit.co (the owner chose this over adding a mail provider). Browser totals are never trusted; the confirmation and both emails use the server's numbers. This overrides the old "the Worker holds no server logic" rule in CLAUDE.md, which is updated: still no HTML from the Worker.
+- Recipient is `vars.EPK_INQUIRY_TO` in wrangler.jsonc (owner-supplied), not a secret and not hard-coded in code.
+- Spam: honeypot, a 2.5 second time trap in the browser, Origin check, 16 KB body cap, and a Cloudflare rate limiting binding (5 per minute per IP) with a per-instance fallback.
+- The menu lives in CMS-editable JSON with a normalizer, because Sveltia saves cleared fields as null or "" and a `percent: null` must not turn an item into a percent item. The content validator cross-checks the menu's rules (choice groups, references, ranges) so a bad CMS edit fails the build instead of shipping a menu the server rejects.
+- Rush is 25 percent of every other picked item, rounded half up to the dollar (Math.round), and an inquiry of rush alone is rejected.
+- City and state, performer type, and the two "already have photos / video" answers are required; link and notes are optional; phone is required only when the act asks for a call.
+- The Jan 1, 2027 start lines (includes note, one FAQ item, the last next step in the confirmation and the email) hide themselves from that day on, Pacific, in the browser and in the Worker, without a rebuild.
+- The 1-camera Filmed Set copy says "at a Stoned Goose show, or our open mic once it is back" instead of the brief's "Monday open mic": the Monday mic was cancelled in October 2026 and CLAUDE.md forbids bringing it back.
+- No page-level mark on /epk: the header carries the lockup, and the page sells to performers (an audience), so the badge does not belong.
+
+## Deferred - needs human review (EPK)
+
+- **formsubmit activation.** formsubmit emails an activation link the first time a new form posts to an inbox. Send one test inquiry from the live page after deploy and click it. The sandbox could not reach formsubmit, so the live relay is untested.
+- **Rate limiter namespace.** `namespace_id: "1001"` must not collide with another rate limiter in the Cloudflare account.
+- **Hosting.** The endpoint only exists on the Workers deploy. Pages, Vercel and the self-hosted options serve the page with a submit that fails over to the email link.
+- **Scheduling link.** `components/epk/inquiry-form.tsx` marks where a scheduling link goes (`SCHEDULING LINK GOES HERE`). No scheduler was integrated, per the brief.

@@ -49,14 +49,45 @@ deploy command is `npx wrangler deploy`.
    - **Deploy command:** `npx wrangler deploy` (the default)
    - **Environment variables:** `NODE_VERSION = 20`.
 3. Deploy. `wrangler.jsonc` tells Wrangler to upload the `./out` directory as
-   static assets. `main` points at a pass-through Worker
-   ([`worker/index.ts`](./worker/index.ts)) that needs no database, bindings
-   or secrets.
+   static assets. `main` points at a small Worker
+   ([`worker/index.ts`](./worker/index.ts)) that hands every request to the
+   static assets except `POST /api/epk-inquiry` (see
+   [EPK inquiry endpoint](#epk-inquiry-endpoint) below). It needs no database
+   and no secrets.
 
 > Important: without `wrangler.jsonc`, `wrangler deploy` auto-detects "Next.js"
 > and tries to wrap the app with OpenNext (a server runtime). That fails here,
 > because the site is a static export (`output: "export"`) with no server
 > build. The committed `wrangler.jsonc` is what prevents that.
+
+### EPK inquiry endpoint
+
+The /epk page posts its inquiry form to `/api/epk-inquiry`, the one route the
+Worker answers itself (`run_worker_first: ["/api/*"]` in `wrangler.jsonc`).
+The handler ([`worker/epk-inquiry.ts`](./worker/epk-inquiry.ts)) re-checks
+every field, re-prices the kit from `content/epk/menu.json`, and relays the
+inquiry through formsubmit.co, which emails the notification to us and a
+confirmation (autoresponse) to the performer. Nothing is stored.
+
+Configuration, all in `wrangler.jsonc`:
+
+| Setting | What it is |
+| :--- | :--- |
+| `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it here and redeploy. |
+| `ratelimits[EPK_RATE_LIMITER]` | Cloudflare rate limiting binding, 5 inquiries per IP per 60 seconds. `namespace_id` (currently `1001`) must be unique among rate limiters in the Cloudflare account. If the binding is missing, the Worker falls back to a weaker per-instance limit. |
+
+One-time setup after the first deploy: formsubmit asks the receiving inbox to
+confirm a new form. Send one test inquiry from the live /epk page and click
+the activation link formsubmit emails to `EPK_INQUIRY_TO`. Until then
+inquiries are not delivered. Send a second test to confirm both emails arrive.
+
+Local testing: `npm run dev` serves the page but not the endpoint (there is
+no Worker under `next dev`). To test the full loop, run `npm run build` and
+then `npx wrangler dev`, which serves `/out` and the Worker together.
+
+The endpoint exists only on the Workers deploy (Option A). Pages (Option B)
+and every self-hosted option below serve the page, but the form's submit
+fails there with an error message that points to email.
 
 ### Option B: Pages
 
