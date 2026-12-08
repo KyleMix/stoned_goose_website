@@ -1,7 +1,92 @@
 {
-  "fetchedAt": "2026-06-07T21:41:10.239Z",
+  "fetchedAt": "2026-12-08T20:32:50.051Z",
   "source": "youtube",
   "status": "ok",
   "errorMessage": null,
-  "videos": []
+  "videos": [
+    {
+      "id": "4HPczVH0GVc",
+      "title": "Lukas McCrary Live in Olympia | Stoned Goose Productions #eventbrite #standupcomedy #pnwcomedy",
+      "url": "https://www.youtube.com/watch?v=4HPczVH0GVc",
+      "thumbnailUrl": "https://i.ytimg.com/vi/4HPczVH0GVc/hqdefault.jpg",
+      "publishedAt": "2026-07-10T14:46:21+00:00"
+    },
+    {
+      "id": "WnTJ64mb3sI",
+      "title": "Tacoma Comedy Club (Never Ending Mic) | Open Mic Explorer Ep. 5",
+      "url": "https://www.youtube.com/watch?v=WnTJ64mb3sI",
+      "thumbnailUrl": "https://i.ytimg.com/vi/WnTJ64mb3sI/hqdefault.jpg",
+      "publishedAt": "2026-05-30T16:00:05+00:00"
+    },
+    {
+      "id": "26i9vo5Sur0",
+      "title": "Shelton is Nice and Cracking Up | Open Mic Explorer Ep. 4",
+      "url": "https://www.youtube.com/watch?v=26i9vo5Sur0",
+      "thumbnailUrl": "https://i.ytimg.com/vi/26i9vo5Sur0/hqdefault.jpg",
+      "publishedAt": "2026-05-23T16:47:56+00:00"
+    },
+    {
+      "id": "-dWJDM7htLw",
+      "title": "One Mic. One Night a Month. | Ridgefield, WA | Open Mic Explorer Ep. 3",
+      "url": "https://www.youtube.com/watch?v=-dWJDM7htLw",
+      "thumbnailUrl": "https://i.ytimg.com/vi/-dWJDM7htLw/hqdefault.jpg",
+      "publishedAt": "2026-05-09T15:30:06+00:00"
+    },
+    {
+      "id": "WKScU9V3dz4",
+      "title": "Exploring The Open Mic Collective | Open Mic Explorer Ep.2",
+      "url": "https://www.youtube.com/watch?v=WKScU9V3dz4",
+      "thumbnailUrl": "https://i.ytimg.com/vi/WKScU9V3dz4/hqdefault.jpg",
+      "publishedAt": "2026-05-03T20:39:45+00:00"
+    },
+    {
+      "id": "4uuWZbUtSFw",
+      "title": "What Actually Happens at a Flight Path Open Mic? | Open Mic Explorer Ep 1",
+      "url": "https://www.youtube.com/watch?v=4uuWZbUtSFw",
+      "thumbnailUrl": "https://i.ytimg.com/vi/4uuWZbUtSFw/hqdefault.jpg",
+      "publishedAt": "2026-04-18T06:24:34+00:00"
+    },
+    {
+      "id": "Rkqf0crejLQ",
+      "title": "Luis J Gomez Calms Brendan Meeks down in the interview...#shorts",
+      "url": "https://www.youtube.com/watch?v=Rkqf0crejLQ",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Rkqf0crejLQ/hqdefault.jpg",
+      "publishedAt": "2026-03-25T19:26:58+00:00"
+    },
+    {
+      "id": "S7kNH2wGNXc",
+      "title": "Brandon - White Chubby Chasers",
+      "url": "https://www.youtube.com/watch?v=S7kNH2wGNXc",
+      "thumbnailUrl": "https://i.ytimg.com/vi/S7kNH2wGNXc/hqdefault.jpg",
+      "publishedAt": "2026-03-25T14:11:31+00:00"
+    },
+    {
+      "id": "343BfdcyFH8",
+      "title": "Sam Tweed - Community Facebook Page  #shorts",
+      "url": "https://www.youtube.com/watch?v=343BfdcyFH8",
+      "thumbnailUrl": "https://i.ytimg.com/vi/343BfdcyFH8/hqdefault.jpg",
+      "publishedAt": "2026-03-24T21:57:42+00:00"
+    },
+    {
+      "id": "SuSfwVpHkw4",
+      "title": "Luis J Gomez - Future of Podcasting #shorts",
+      "url": "https://www.youtube.com/watch?v=SuSfwVpHkw4",
+      "thumbnailUrl": "https://i.ytimg.com/vi/SuSfwVpHkw4/hqdefault.jpg",
+      "publishedAt": "2026-03-24T15:01:51+00:00"
+    },
+    {
+      "id": "86i7sLk167g",
+      "title": "Logan Cantrell - Facebook Dad #shorts",
+      "url": "https://www.youtube.com/watch?v=86i7sLk167g",
+      "thumbnailUrl": "https://i.ytimg.com/vi/86i7sLk167g/hqdefault.jpg",
+      "publishedAt": "2026-03-24T02:53:12+00:00"
+    },
+    {
+      "id": "ejMyHTN_ovM",
+      "title": "Brandon White - Ghost Expectations  #shorts",
+      "url": "https://www.youtube.com/watch?v=ejMyHTN_ovM",
+      "thumbnailUrl": "https://i.ytimg.com/vi/ejMyHTN_ovM/hqdefault.jpg",
+      "publishedAt": "2026-03-22T17:42:15+00:00"
+    }
+  ]
 }

@@ -1,8 +1,7 @@
 // POST /api/epk-inquiry: the EPK inquiry form's server side.
 //
 // The one piece of server logic on the site. It renders no HTML: it checks a
-// JSON body, prices it, and relays two emails through formsubmit.co, the same
-// service every other form on the site already uses.
+// JSON body, prices it, saves it, and sends two emails (worker/epk-delivery.ts).
 //
 //   1. Same-origin JSON only, 16 KB at most.
 //   2. Rate limited per IP: Cloudflare's rate limit binding when it is
@@ -13,48 +12,38 @@
 //   4. validateInquiry(): every field re-checked, the kit re-checked against
 //      content/epk/menu.json, and the total recomputed from the menu. A total
 //      in the body is never read.
-//   5. One formsubmit.co post: the notification goes to EPK_INQUIRY_TO, and
-//      formsubmit's autoresponse sends the performer their confirmation with
-//      the itemized kit and the server's estimate.
+//   5. Saved to D1, then delivered: Cloudflare Email Service first, formsubmit
+//      as the backup, the cron trigger retrying whatever is still owed.
 //
-// There is no database. The notification email is the record, as it is for
-// every other form on the site.
+// The performer is told it went through as soon as the inquiry is saved, and
+// the emails go out after the response (ctx.waitUntil). If it could not be
+// saved, the emails are sent first and an error is shown only if ours failed.
 
 import { epkConfig, epkCopy, epkMenu } from "../content/epk";
 import { validateInquiry } from "../lib/epk/inquiry";
-import { confirmationText, nextSteps, notificationFields } from "../lib/epk/messages";
+import { nextSteps } from "../lib/epk/messages";
 import type { Estimate } from "../lib/epk/pricing";
+import {
+  defaultDeps,
+  deliver,
+  newRecord,
+  recipient,
+  storeFor,
+  type EpkDeps,
+  type EpkEnv,
+} from "./epk-delivery";
+
+export type { EpkDeps, EpkEnv } from "./epk-delivery";
 
 export const EPK_INQUIRY_PATH = "/api/epk-inquiry";
 
 const MAX_BODY_BYTES = 16 * 1024;
-const RELAY_TIMEOUT_MS = 10_000;
 
 // Fallback limit when the binding is absent: 5 inquiries per IP per 10 minutes,
 // per isolate. Weaker than the binding (isolates are not shared), but not zero.
 const FALLBACK_LIMIT = 5;
 const FALLBACK_WINDOW_MS = 10 * 60 * 1000;
 const fallbackHits = new Map<string, number[]>();
-
-// A recipient goes into formsubmit's URL path, so it must be a bare address.
-const RECIPIENT_RE = /^[^\s@/?#]+@[^\s@/?#]+\.[^\s@/?#]+$/;
-
-export type EpkEnv = {
-  /** Where notifications go. Set in wrangler.jsonc `vars`. */
-  EPK_INQUIRY_TO?: string;
-  /** Cloudflare rate limit binding. Optional; see the fallback above. */
-  EPK_RATE_LIMITER?: RateLimit;
-};
-
-export type EpkDeps = {
-  fetch: (input: string, init: RequestInit) => Promise<Response>;
-  now: () => number;
-};
-
-const defaultDeps: EpkDeps = {
-  fetch: (input, init) => fetch(input, init),
-  now: () => Date.now(),
-};
 
 /** What the page shows after a successful send. No personal data. */
 export type EpkInquirySummary = {
@@ -107,10 +96,16 @@ export function resetEpkRateLimit(): void {
   fallbackHits.clear();
 }
 
+/**
+ * `ctx` lets a saved inquiry be delivered after the response goes out, so the
+ * performer never waits on a slow sender. Without it (tests), delivery is
+ * awaited before the response.
+ */
 export async function handleEpkInquiry(
   request: Request,
   env: EpkEnv,
   deps: EpkDeps = defaultDeps,
+  ctx?: ExecutionContext,
 ): Promise<Response> {
   if (request.method !== "POST") {
     return json({ ok: false, error: "bad-request" }, 405, { Allow: "POST" });
@@ -156,48 +151,41 @@ export async function handleEpkInquiry(
   }
   const inquiry = result.inquiry;
 
-  const to = env.EPK_INQUIRY_TO?.trim() ?? "";
-  if (!RECIPIENT_RE.test(to)) {
+  if (!recipient(env)) {
     console.error("epk-inquiry: EPK_INQUIRY_TO is not set to an email address");
     return json({ ok: false, error: "unavailable" }, 500);
   }
 
-  const payload: Record<string, string> = {
-    _subject: `${epkCopy.email.notificationSubject}: ${inquiry.actName}`,
-    _template: "table",
-    _captcha: "false",
-    _autoresponse: confirmationText(inquiry, epkCopy, epkConfig, now),
-    source: "/epk",
-    ...notificationFields(inquiry, epkCopy, epkConfig),
-  };
+  const rec = newRecord(inquiry, url.origin, now, deps);
+  const store = storeFor(env);
+  let saved = false;
+  if (store) {
+    try {
+      await store.insert(rec);
+      saved = true;
+    } catch (err) {
+      console.error(`epk-inquiry: ${rec.id} not saved: ${(err as Error).message}`);
+    }
+  } else {
+    console.error("epk-inquiry: EPK_DB is not bound, nothing is saved or retried");
+  }
 
-  try {
-    const res = await deps.fetch(`https://formsubmit.co/ajax/${to}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        // formsubmit ties a form to the page it is posted from, so the relay
-        // says it comes from the EPK page, as a browser post would.
-        Origin: url.origin,
-        Referer: `${url.origin}/epk`,
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(RELAY_TIMEOUT_MS),
-    });
-    const reply = (await res.json().catch(() => null)) as
-      | { success?: unknown; message?: unknown }
-      | null;
-    if (!res.ok || String(reply?.success) !== "true") {
-      // Status and formsubmit's message only. Never the inquiry itself.
-      console.error(
-        `epk-inquiry: formsubmit refused (${res.status}): ${String(reply?.message ?? "")}`,
-      );
+  if (saved && store) {
+    // Saved: the inquiry is safe whatever happens next. Deliver and record
+    // the outcome; the cron retries anything still owed.
+    const delivery = deliver(rec, env, deps)
+      .then((after) => store.save(after))
+      .catch((err) => {
+        console.error(`epk-inquiry: ${rec.id} status not saved: ${(err as Error).message}`);
+      });
+    if (ctx) ctx.waitUntil(delivery);
+    else await delivery;
+  } else {
+    // Not saved: this send is the only chance, so the performer hears how it went.
+    const after = await deliver(rec, env, deps);
+    if (after.notify !== "sent") {
       return json({ ok: false, error: "send-failed" }, 502);
     }
-  } catch (err) {
-    console.error(`epk-inquiry: formsubmit unreachable: ${(err as Error).name}`);
-    return json({ ok: false, error: "send-failed" }, 502);
   }
 
   return json(

@@ -3,7 +3,7 @@
 ## Stack
 Next.js 15 App Router, static export to /out, TypeScript strict, Tailwind v3, Framer Motion, formsubmit.co for forms. Sveltia CMS at /admin writes JSON under content/.
 
-`worker/index.ts` hands every request to the static assets, except `POST /api/epk-inquiry`, which `worker/epk-inquiry.ts` validates, re-prices from `content/epk/menu.json` and relays to formsubmit.co (config in `wrangler.jsonc`: `EPK_INQUIRY_TO`, `EPK_RATE_LIMITER`). It also exists so `wrangler deploy` does not auto-detect Next.js. It is not a Next adapter and never renders HTML: anything that renders HTML goes through the export. Keep Worker code to small JSON endpoints under `/api/`.
+`worker/index.ts` hands every request to the static assets, except `POST /api/epk-inquiry`, which `worker/epk-inquiry.ts` validates and re-prices from `content/epk/menu.json`, then `worker/epk-delivery.ts` saves to D1 (`EPK_DB`), answers the performer, and sends the emails through formsubmit.co after the response, with a 5-minute cron (`scheduled`) retrying anything unsent. Cloudflare Email Service (`EPK_EMAIL`, `EPK_FROM`) is supported but not configured: it needs Workers Paid. Config is all in `wrangler.jsonc`: `EPK_INQUIRY_TO`, `EPK_DB`, `EPK_RATE_LIMITER`, `triggers.crons`. It also exists so `wrangler deploy` does not auto-detect Next.js. It is not a Next adapter and never renders HTML: anything that renders HTML goes through the export. Keep Worker code to small JSON endpoints under `/api/`.
 
 ## Run
 - `npm run dev`: local dev

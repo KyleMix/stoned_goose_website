@@ -118,7 +118,7 @@ statuses live in CMS_AUDIT.md; this is the why.
 
 ## Deferred - needs human review (EPK)
 
-- **formsubmit activation.** formsubmit emails an activation link the first time a new form posts to an inbox. Send one test inquiry from the live page after deploy and click it. The sandbox could not reach formsubmit, so the live relay is untested.
+- **formsubmit activation.** formsubmit emails an activation link the first time a new form posts to an inbox. Done by the owner on 2026-12-08.
 - **Rate limiter namespace.** `namespace_id: "1001"` must not collide with another rate limiter in the Cloudflare account.
 - **Hosting.** The endpoint only exists on the Workers deploy. Pages, Vercel and the self-hosted options serve the page with a submit that fails over to the email link.
 - **Scheduling link.** `components/epk/inquiry-form.tsx` marks where a scheduling link goes (`SCHEDULING LINK GOES HERE`). No scheduler was integrated, per the brief.
@@ -130,3 +130,19 @@ statuses live in CMS_AUDIT.md; this is the why.
 - One-sheet PDF folded into the Base Kit (in the zip and as a download on the EPK page). Removed the 3 camera Filmed Set, the booking form and avails calendar, and performer documents. Clips are $10 each with no bundle.
 - New extras are not added until the owner sets prices: no invented prices.
 - Second revision: owner approved the Base Kit additions (contact and booking block, custom link preview, bio in two lengths, QR code, pitch email template, festival heads-ups by email) and four extras at owner-set prices (bio written for you $40, retouching your own photos $10 each, social banner set $30, YouTube thumbnails $20 each). "What you get" is grouped into Your page, Your files, Getting you booked, The service. "How it works" is four steps, with what the act sends folded into step 3.
+
+## Reliable delivery (2026-12-08)
+
+formsubmit.co went down (Cloudflare 521 on every path), came back, then slowed to 13 to 15 seconds a request, past the Worker's 10 second relay timeout. Each time, performers saw "That didn't send." A form that takes money cannot lose a lead to one outside service.
+
+- Every valid inquiry is saved to D1 (`stonedgoose-epk`, `migrations/0001_epk_inquiries.sql`) before any email. Saved means the performer sees success at once.
+- The emails go out after the response (`ctx.waitUntil`), through formsubmit, with a 25 second timeout. A slow formsubmit no longer shows as a failure.
+- A 5-minute cron retries what is still owed, backing off to once a day, 8 attempts in all, then `gave-up`. Rows hold a 10-minute lease while being delivered so two runs never send the same inquiry. A formsubmit post that times out but was delivered anyway gets sent again on retry: a duplicate notification is preferred over a lost one.
+- Free plan only: the owner does not want to pay for anything now. Cloudflare Email Service (Workers Paid) was built and tested as the main sender, then left unconfigured. The code uses it when the `EPK_EMAIL` binding and `EPK_FROM` are present; SERVER_DEPLOYMENT.md has the steps.
+- New copy: `email.confirmationSubject`, used only by the Cloudflare sender.
+- Logs and `last_error` carry the inquiry id and error codes only.
+
+### Deferred, needs the owner
+
+- **Retention.** Inquiries stay in D1 until deleted. No purge is scheduled; pick a window if you want one.
+- **formsubmit is still the single sender.** If it stays down for more than two days, rows reach `gave-up` and only the D1 console shows them. Check the console after any outage.

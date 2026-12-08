@@ -52,8 +52,9 @@ deploy command is `npx wrangler deploy`.
    static assets. `main` points at a small Worker
    ([`worker/index.ts`](./worker/index.ts)) that hands every request to the
    static assets except `POST /api/epk-inquiry` (see
-   [EPK inquiry endpoint](#epk-inquiry-endpoint) below). It needs no database
-   and no secrets.
+   [EPK inquiry endpoint](#epk-inquiry-endpoint) below). It needs no secrets.
+   The EPK endpoint uses a D1 database and a cron trigger, both declared in
+   `wrangler.jsonc` and both on the free plan.
 
 > Important: without `wrangler.jsonc`, `wrangler deploy` auto-detects "Next.js"
 > and tries to wrap the app with OpenNext (a server runtime). That fails here,
@@ -65,21 +66,57 @@ deploy command is `npx wrangler deploy`.
 The /epk page posts its inquiry form to `/api/epk-inquiry`, the one route the
 Worker answers itself (`run_worker_first: ["/api/*"]` in `wrangler.jsonc`).
 The handler ([`worker/epk-inquiry.ts`](./worker/epk-inquiry.ts)) re-checks
-every field, re-prices the kit from `content/epk/menu.json`, and relays the
-inquiry through formsubmit.co, which emails the notification to us and a
-confirmation (autoresponse) to the performer. Nothing is stored.
+every field and re-prices the kit from `content/epk/menu.json`. Then
+[`worker/epk-delivery.ts`](./worker/epk-delivery.ts) makes sure it arrives:
+
+1. **Saved first.** The inquiry is written to the D1 database
+   `stonedgoose-epk` (table `epk_inquiries`) before any email goes out. Once
+   it is saved, the performer gets their success screen.
+2. **formsubmit.co sends the emails** after the response, so a slow
+   formsubmit never keeps the performer waiting: the notification to
+   `EPK_INQUIRY_TO`, and the performer's confirmation as its autoresponse.
+3. **Retries.** A cron trigger every 5 minutes retries anything still owed,
+   backing off from 5 minutes to a day, 8 attempts in all (about two days),
+   then marks it `gave-up`. The row stays in D1 either way.
+
+If the inquiry cannot be saved (D1 down), the emails are sent while the
+performer waits, and they see an error only if ours failed.
+
+All of this runs on the Workers free plan.
 
 Configuration, all in `wrangler.jsonc`:
 
 | Setting | What it is |
 | :--- | :--- |
 | `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it here and redeploy. |
+| `d1_databases[EPK_DB]` | D1 database `stonedgoose-epk`. Schema in `migrations/`; apply new ones with `npx wrangler d1 migrations apply stonedgoose-epk --remote`. |
+| `triggers.crons` | `*/5 * * * *`, the retry run (`scheduled` in `worker/index.ts`). |
 | `ratelimits[EPK_RATE_LIMITER]` | Cloudflare rate limiting binding, 5 inquiries per IP per 60 seconds. `namespace_id` (currently `1001`) must be unique among rate limiters in the Cloudflare account. If the binding is missing, the Worker falls back to a weaker per-instance limit. |
 
-One-time setup after the first deploy: formsubmit asks the receiving inbox to
-confirm a new form. Send one test inquiry from the live /epk page and click
-the activation link formsubmit emails to `EPK_INQUIRY_TO`. Until then
-inquiries are not delivered. Send a second test to confirm both emails arrive.
+formsubmit needs a one-time activation: the first post to a new inbox
+emails an activation link to `EPK_INQUIRY_TO`. Done for
+kyle@stonedgooseproductions.com on 2026-12-08.
+
+Reading inquiries: Cloudflare dashboard, Storage & Databases, D1,
+`stonedgoose-epk`, Console. For example
+`SELECT created_at, act_name, email, total, notify_status, confirm_status, last_error FROM epk_inquiries ORDER BY created_at DESC LIMIT 20;`.
+`last_error` holds error codes only. Rows are kept until someone deletes them.
+Check here after any formsubmit outage: a `pending` or `gave-up` row is an
+inquiry whose email has not reached you.
+
+**Optional, paid: Cloudflare Email Service as the main sender.** The Worker
+already supports it. With it, Cloudflare sends the notification (reply goes
+to the performer) and the confirmation (reply goes to us) as two real emails,
+and formsubmit only sends what Cloudflare could not. To turn it on:
+
+1. Upgrade to Workers Paid ($5 a month, 3,000 emails included).
+2. Compute, Email Service, Email Sending, Onboard Domain,
+   `stonedgooseproductions.com`. Cloudflare adds its own DNS records on a
+   `cf-bounce` subdomain plus DKIM, and does not touch the root MX.
+3. In `wrangler.jsonc`, add `"EPK_FROM": "epk@stonedgooseproductions.com"` to
+   `vars`, and
+   `"send_email": [{ "name": "EPK_EMAIL", "allowed_sender_addresses": ["epk@stonedgooseproductions.com"] }]`.
+   Deploy, then send a test inquiry.
 
 Local testing: `npm run dev` serves the page but not the endpoint (there is
 no Worker under `next dev`). To test the full loop, run `npm run build` and

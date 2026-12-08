@@ -287,6 +287,7 @@
   },
   "email": {
     "notificationSubject": "EPK inquiry",
+    "confirmationSubject": "We got your EPK inquiry",
     "greeting": "Thanks",
     "intro": "We got your EPK inquiry. Here is what you sent.",
     "selectionsHeading": "Your kit",

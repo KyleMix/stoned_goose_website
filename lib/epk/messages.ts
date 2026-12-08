@@ -61,7 +61,10 @@ export function nextSteps(copy: EpkCopy, config: EpkConfig, now: number): string
   return steps;
 }
 
-/** The confirmation email body, sent to the performer as formsubmit's autoresponse. */
+/**
+ * The confirmation email body, sent to the performer. Cloudflare Email Service
+ * sends it as its own email; the formsubmit backup sends it as its autoresponse.
+ */
 export function confirmationText(
   inquiry: Inquiry,
   copy: EpkCopy,
@@ -117,4 +120,22 @@ export function notificationFields(
     [copy.summary.heading]: estimateLines(inquiry.estimate, copy).join("\n"),
     [copy.summary.totalLabel]: formatUsd(inquiry.estimate.total),
   };
+}
+
+/**
+ * The notification to us as plain text, for Cloudflare Email Service: the same
+ * fields formsubmit lays out in a table, one per line. A field that runs over
+ * several lines (the itemized kit) starts on the line after its label.
+ */
+export function notificationText(
+  inquiry: Inquiry,
+  copy: EpkCopy,
+  config: EpkConfig,
+): string {
+  return Object.entries(notificationFields(inquiry, copy, config))
+    .map(([key, value]) => {
+      const label = key === "email" ? copy.form.emailLabel : key;
+      return value.includes("\n") ? `${label}:\n${value}` : `${label}: ${value}`;
+    })
+    .join("\n");
 }
