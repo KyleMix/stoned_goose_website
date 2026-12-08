@@ -39,7 +39,7 @@
   // Worker skips Resend and formsubmit sends everything.
   "vars": {
     "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com",
-    "EPK_FROM": "epk@stonedgooseproductions.com"
+    "EPK_FROM": "epk@mail.stonedgooseproductions.com"
   },
 
   // Every EPK inquiry is saved here before any email goes out. Schema:

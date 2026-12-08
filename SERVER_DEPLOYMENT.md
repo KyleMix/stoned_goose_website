@@ -96,7 +96,7 @@ Configuration:
 | Setting | What it is |
 | :--- | :--- |
 | `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it in `wrangler.jsonc` and redeploy. |
-| `vars.EPK_FROM` | Sender for both emails, `epk@stonedgooseproductions.com`. Its domain must be verified in Resend. Needs no inbox: replies go elsewhere. |
+| `vars.EPK_FROM` | Sender for both emails, `epk@mail.stonedgooseproductions.com`. Its domain, `mail.stonedgooseproductions.com`, is the one verified in Resend; the root domain is not, and Resend refuses it with 403 validation_error. Needs no inbox: replies go elsewhere. |
 | `RESEND_API_KEY` | **Secret**, not in `wrangler.jsonc`. Set it in the Cloudflare dashboard (below). Deploys keep it. Without it, formsubmit sends everything. |
 | `d1_databases[EPK_DB]` | D1 database `stonedgoose-epk`. Schema in `migrations/`; apply new ones with `npx wrangler d1 migrations apply stonedgoose-epk --remote`. |
 | `triggers.crons` | `*/5 * * * *`, the retry run (`scheduled` in `worker/index.ts`). |
@@ -119,7 +119,7 @@ Configuration:
    Variables and Secrets, Add. Type **Secret**, name `RESEND_API_KEY`, value
    the key. Deploy. Never put the key in `wrangler.jsonc` or in the repo.
 5. Send a test inquiry from the live /epk page. Both emails should arrive
-   within a minute, from `Stoned Goose Productions <epk@stonedgooseproductions.com>`.
+   within a minute, from `Stoned Goose Productions <epk@mail.stonedgooseproductions.com>`.
 
 Until steps 2 to 4 are done, Resend is skipped or refused and formsubmit
 carries everything, as before.

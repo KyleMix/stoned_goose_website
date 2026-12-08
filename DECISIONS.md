@@ -140,7 +140,7 @@ formsubmit.co went down (Cloudflare 521 on every path), came back, then slowed t
 - A 5-minute cron retries what is still owed, backing off to once a day, 8 attempts in all, then `gave-up`. Rows hold a 10-minute lease while being delivered so two runs never send the same inquiry. A formsubmit post that times out but was delivered anyway gets sent again on retry: a duplicate notification is preferred over a lost one.
 - Free plan only: the owner does not want to pay for anything now. Cloudflare Email Service (Workers Paid) was built and tested as a sender, then left unconfigured. The code uses it when the `EPK_EMAIL` binding is present; SERVER_DEPLOYMENT.md has the steps.
 - Resend added as the main sender (owner approved the new service and its secret). After the save-first change went live, formsubmit answered every relay from the Worker with 429 or a timeout, so leads were saved but no email reached anyone. Resend is free (3,000 a month, 100 a day), sends from our own domain, and takes an idempotency key per email, so retries cannot duplicate. formsubmit stays as the backup.
-- `RESEND_API_KEY` is a Worker secret set in the dashboard, never in the repo. `EPK_FROM` is `epk@stonedgooseproductions.com`, a send-only address.
+- `RESEND_API_KEY` is a Worker secret set in the dashboard, never in the repo. `EPK_FROM` is `epk@mail.stonedgooseproductions.com`, a send-only address on the subdomain verified in Resend (the root domain is not added there).
 - New copy: `email.confirmationSubject`, the subject of the performer's confirmation when a direct sender sends it.
 - Logs and `last_error` carry the inquiry id and error codes only.
 
