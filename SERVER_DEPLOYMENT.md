@@ -52,8 +52,9 @@ deploy command is `npx wrangler deploy`.
    static assets. `main` points at a small Worker
    ([`worker/index.ts`](./worker/index.ts)) that hands every request to the
    static assets except `POST /api/epk-inquiry` (see
-   [EPK inquiry endpoint](#epk-inquiry-endpoint) below). It needs no database
-   and no secrets.
+   [EPK inquiry endpoint](#epk-inquiry-endpoint) below). It needs no secrets.
+   The EPK endpoint uses a D1 database and Cloudflare Email Service, both
+   declared in `wrangler.jsonc`.
 
 > Important: without `wrangler.jsonc`, `wrangler deploy` auto-detects "Next.js"
 > and tries to wrap the app with OpenNext (a server runtime). That fails here,
@@ -65,21 +66,52 @@ deploy command is `npx wrangler deploy`.
 The /epk page posts its inquiry form to `/api/epk-inquiry`, the one route the
 Worker answers itself (`run_worker_first: ["/api/*"]` in `wrangler.jsonc`).
 The handler ([`worker/epk-inquiry.ts`](./worker/epk-inquiry.ts)) re-checks
-every field, re-prices the kit from `content/epk/menu.json`, and relays the
-inquiry through formsubmit.co, which emails the notification to us and a
-confirmation (autoresponse) to the performer. Nothing is stored.
+every field and re-prices the kit from `content/epk/menu.json`. Then
+[`worker/epk-delivery.ts`](./worker/epk-delivery.ts) makes sure it arrives:
+
+1. **Saved first.** The inquiry is written to the D1 database
+   `stonedgoose-epk` (table `epk_inquiries`) before any email goes out.
+2. **Cloudflare Email Service** sends the notification to `EPK_INQUIRY_TO`
+   (reply goes to the performer) and the confirmation to the performer
+   (reply goes to us), both from `EPK_FROM`.
+3. **formsubmit.co is the backup.** Whatever Cloudflare could not send goes
+   through formsubmit: the notification, plus the confirmation as its
+   autoresponse if that is still owed.
+4. **Retries.** A cron trigger every 5 minutes retries anything still owed,
+   backing off from 5 minutes to a day, 8 attempts in all (about two days),
+   then marks it `gave-up`. The row stays in D1 either way.
+
+The performer sees success when the inquiry is saved or the notification
+reached us. They only see an error when both failed.
 
 Configuration, all in `wrangler.jsonc`:
 
 | Setting | What it is |
 | :--- | :--- |
 | `vars.EPK_INQUIRY_TO` | Inbox that receives inquiries. Not a secret. Change it here and redeploy. |
+| `vars.EPK_FROM` | Sender address for both emails. Must be on a domain onboarded in Email Service, and must match `allowed_sender_addresses` on the `EPK_EMAIL` binding. Needs no inbox: replies go elsewhere. |
+| `d1_databases[EPK_DB]` | D1 database `stonedgoose-epk`. Schema in `migrations/`; apply new ones with `npx wrangler d1 migrations apply stonedgoose-epk --remote`. |
+| `send_email[EPK_EMAIL]` | Cloudflare Email Service binding. Needs the Workers Paid plan. |
+| `triggers.crons` | `*/5 * * * *`, the retry run (`scheduled` in `worker/index.ts`). |
 | `ratelimits[EPK_RATE_LIMITER]` | Cloudflare rate limiting binding, 5 inquiries per IP per 60 seconds. `namespace_id` (currently `1001`) must be unique among rate limiters in the Cloudflare account. If the binding is missing, the Worker falls back to a weaker per-instance limit. |
 
-One-time setup after the first deploy: formsubmit asks the receiving inbox to
-confirm a new form. Send one test inquiry from the live /epk page and click
-the activation link formsubmit emails to `EPK_INQUIRY_TO`. Until then
-inquiries are not delivered. Send a second test to confirm both emails arrive.
+One-time setup:
+
+1. **Workers Paid plan** (Cloudflare dashboard, Workers & Pages, Plans). Email
+   Sending is only on Paid. It includes 3,000 emails a month.
+2. **Onboard the domain** for sending: Compute, Email Service, Email Sending,
+   Onboard Domain, `stonedgooseproductions.com`. Cloudflare adds the DNS
+   records itself (a `cf-bounce` subdomain and DKIM). It does not touch the
+   root MX, so Microsoft 365 mail keeps working.
+3. Send a test inquiry from the live /epk page and check both emails arrive.
+
+Until steps 1 and 2 are done, Cloudflare sends fail and formsubmit carries
+everything, so the form works exactly as before.
+
+Reading inquiries: Cloudflare dashboard, Storage & Databases, D1,
+`stonedgoose-epk`, Console. For example
+`SELECT created_at, act_name, total, notify_status, confirm_status, last_error FROM epk_inquiries ORDER BY created_at DESC LIMIT 20;`.
+`last_error` holds error codes only. Rows are kept until someone deletes them.
 
 Local testing: `npm run dev` serves the page but not the endpoint (there is
 no Worker under `next dev`). To test the full loop, run `npm run build` and

@@ -11,9 +11,14 @@
 // POST /api/epk-inquiry (worker/epk-inquiry.ts). Nothing here renders HTML:
 // every page still comes from the export.
 //
+// `scheduled` is the cron trigger in wrangler.jsonc (every 5 minutes): it
+// retries any saved EPK inquiry whose emails did not all go out
+// (worker/epk-delivery.ts).
+//
 // This file used to be the open mic sign up API, backed by D1. That list was
 // retired in October 2026: comics now message us on Instagram or by email.
 
+import { retryDueInquiries } from "./epk-delivery";
 import { EPK_INQUIRY_PATH, handleEpkInquiry, type EpkEnv } from "./epk-inquiry";
 
 interface Env extends EpkEnv {
@@ -25,5 +30,13 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname === EPK_INQUIRY_PATH) return handleEpkInquiry(request, env);
     return env.ASSETS.fetch(request);
+  },
+
+  scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): void {
+    ctx.waitUntil(
+      retryDueInquiries(env).catch((err) => {
+        console.error(`epk-delivery: retry run failed: ${(err as Error).message}`);
+      }),
+    );
   },
 };

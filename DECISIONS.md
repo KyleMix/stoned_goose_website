@@ -118,7 +118,7 @@ statuses live in CMS_AUDIT.md; this is the why.
 
 ## Deferred - needs human review (EPK)
 
-- **formsubmit activation.** formsubmit emails an activation link the first time a new form posts to an inbox. Send one test inquiry from the live page after deploy and click it. The sandbox could not reach formsubmit, so the live relay is untested.
+- **formsubmit activation.** formsubmit emails an activation link the first time a new form posts to an inbox. Done by the owner on 2026-12-08.
 - **Rate limiter namespace.** `namespace_id: "1001"` must not collide with another rate limiter in the Cloudflare account.
 - **Hosting.** The endpoint only exists on the Workers deploy. Pages, Vercel and the self-hosted options serve the page with a submit that fails over to the email link.
 - **Scheduling link.** `components/epk/inquiry-form.tsx` marks where a scheduling link goes (`SCHEDULING LINK GOES HERE`). No scheduler was integrated, per the brief.
@@ -130,3 +130,20 @@ statuses live in CMS_AUDIT.md; this is the why.
 - One-sheet PDF folded into the Base Kit (in the zip and as a download on the EPK page). Removed the 3 camera Filmed Set, the booking form and avails calendar, and performer documents. Clips are $10 each with no bundle.
 - New extras are not added until the owner sets prices: no invented prices.
 - Second revision: owner approved the Base Kit additions (contact and booking block, custom link preview, bio in two lengths, QR code, pitch email template, festival heads-ups by email) and four extras at owner-set prices (bio written for you $40, retouching your own photos $10 each, social banner set $30, YouTube thumbnails $20 each). "What you get" is grouped into Your page, Your files, Getting you booked, The service. "How it works" is four steps, with what the act sends folded into step 3.
+
+## Reliable delivery (2026-12-08)
+
+formsubmit.co went down (Cloudflare 521 on every path) and inquiries failed with "That didn't send." The owner chose the full fix over keeping formsubmit alone: this form takes money, so one outside service must not be able to lose a lead.
+
+- Every valid inquiry is saved to D1 (`stonedgoose-epk`, `migrations/0001_epk_inquiries.sql`) before any email. Saved means the performer sees success, even if no email went out yet.
+- Cloudflare Email Service is the main sender (owner approved upgrading to Workers Paid, $5 a month, 3,000 emails included). Two real emails now, the notification and the confirmation, instead of one formsubmit post and its autoresponse.
+- formsubmit stays as the backup for anything Cloudflare could not send. If Cloudflare sent our notification but not the performer's confirmation, the backup sends both, so we may get the notification twice. Preferred over the performer hearing nothing.
+- A 5-minute cron retries what is still owed, backing off to once a day, 8 attempts in all, then `gave-up`. Rows hold a 10-minute lease while being delivered so two runs never send the same inquiry.
+- New config: `vars.EPK_FROM` (`epk@stonedgooseproductions.com`, a send-only address; replies go to the performer or to `EPK_INQUIRY_TO`), the `EPK_DB` and `EPK_EMAIL` bindings, and the cron. No secrets. New copy: `email.confirmationSubject`.
+- Logs and `last_error` carry the inquiry id and error codes only.
+
+### Deferred, needs the owner
+
+- **Workers Paid and domain onboarding** (SERVER_DEPLOYMENT.md, "EPK inquiry endpoint"). Until both are done, formsubmit carries everything as before, and the D1 save still protects every inquiry.
+- **Retention.** Inquiries stay in D1 until deleted. No purge is scheduled; pick a window if you want one.
+- **SPF.** The root SPF record lists GoDaddy only and ends in `-all`, so Microsoft 365 mail from the domain can fail SPF. Not caused by this change (Cloudflare sends on its own `cf-bounce` subdomain), but worth fixing: add `include:spf.protection.outlook.com`.

@@ -14,7 +14,8 @@
   //
   // The Worker answers POST /api/epk-inquiry, the EPK inquiry form
   // (worker/epk-inquiry.ts). `run_worker_first` sends /api/* to it before the
-  // asset lookup; every other path is served straight from /out.
+  // asset lookup; every other path is served straight from /out. A cron
+  // trigger (below) retries inquiry emails that did not go out.
   //
   // Deploy with `npx wrangler deploy`.
   "main": "worker/index.ts",
@@ -25,12 +26,46 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // Where EPK inquiry notifications are sent, through formsubmit.co. Not a
-  // secret: formsubmit puts it in the request URL. Change it here, or in the
-  // Cloudflare dashboard (a dashboard value is overwritten by the next
-  // `wrangler deploy` unless it is changed here too).
+  // EPK inquiry email addresses. Neither is a secret. Change them here: a
+  // dashboard value is overwritten by the next `wrangler deploy`.
+  //   EPK_INQUIRY_TO: where notifications go (also formsubmit's form address).
+  //   EPK_FROM: what both emails are sent from. It must be on a domain
+  //     onboarded in Cloudflare Email Service (Email Sending). Replies go to
+  //     the performer (notification) or EPK_INQUIRY_TO (confirmation), so this
+  //     address needs no inbox of its own.
   "vars": {
-    "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com"
+    "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com",
+    "EPK_FROM": "epk@stonedgooseproductions.com"
+  },
+
+  // Every EPK inquiry is saved here before any email goes out. Schema:
+  // migrations/0001_epk_inquiries.sql. Apply a new migration with
+  // `npx wrangler d1 migrations apply stonedgoose-epk --remote`.
+  "d1_databases": [
+    {
+      "binding": "EPK_DB",
+      "database_name": "stonedgoose-epk",
+      "database_id": "1c51da2d-c5e0-4b02-b17f-92cbc7c9e377",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Cloudflare Email Service, the main sender for both EPK emails. Needs the
+  // Workers Paid plan and stonedgooseproductions.com onboarded under Email
+  // Service > Email Sending. Until then sends fail and formsubmit.co, the
+  // backup, takes over. Locked to EPK_FROM so this binding cannot send as
+  // anyone else.
+  "send_email": [
+    {
+      "name": "EPK_EMAIL",
+      "allowed_sender_addresses": ["epk@stonedgooseproductions.com"]
+    }
+  ],
+
+  // Retries saved EPK inquiries whose emails did not all go out
+  // (worker/epk-delivery.ts): every 5 minutes, backing off per inquiry.
+  "triggers": {
+    "crons": ["*/5 * * * *"]
   },
 
   // Per-IP limit on EPK inquiries: 5 a minute. Cloudflare's built-in rate
