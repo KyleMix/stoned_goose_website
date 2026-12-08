@@ -438,7 +438,6 @@ const singletons: Record<string, z.ZodTypeAny> = {
         email: z
           .object({
             notificationSubject: line,
-            confirmationSubject: line,
             greeting: line,
             intro: line,
             selectionsHeading: line,

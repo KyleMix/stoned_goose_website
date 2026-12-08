@@ -628,7 +628,6 @@ collections:
             widget: object
             fields:
               - { name: notificationSubject, label: Subject of our notification, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
-              - { name: confirmationSubject, label: Subject of the performer's confirmation, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: greeting, label: Confirmation greeting, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: intro, label: Confirmation intro, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: selectionsHeading, label: Kit heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
