@@ -26,9 +26,11 @@ export const metadata: Metadata = {
 // content/epk/menu.json, both editable at /admin. The form posts to the
 // Worker (worker/epk-inquiry.ts), which re-checks and re-prices everything.
 //
-// Sections, in order: hero, what the Base Kit includes, how it works, kit
-// builder, inquiry form, FAQ. No page-level mark: the header carries the
-// lockup, and this is a product page, not a brand moment.
+// Sections, in order: hero, why an EPK, what the Base Kit includes,
+// personalization, how it works, kit builder and inquiry form, FAQ. The page
+// is laid out to sell: why first, then what you get, then the builder. No
+// page-level mark: the header carries the lockup, and this is a product page,
+// not a brand moment.
 export default function EpkPage() {
   const c = epkCopy;
   // Evaluated at build. UntilDate checks again in the browser, so the start
@@ -58,68 +60,135 @@ export default function EpkPage() {
               <p className="t-fine mt-1 text-sm">{c.hero.priceTrail}</p>
             </div>
           ) : null}
-          <CtaAnchor
-            cta="epk-hero-build"
-            href="#builder"
-            className="group inline-flex h-12 w-full items-center justify-center gap-3 bg-accent-gold px-7 t-ui text-surface-tuxedo transition-colors hover:bg-surface-ivory sm:w-auto"
-          >
-            {c.hero.cta}
-            <span aria-hidden className="transition-transform group-hover:translate-y-0.5">
-              ↓
-            </span>
-          </CtaAnchor>
+          <BuildCta label={c.hero.cta} cta="epk-hero-build" />
         </div>
+        <ul className="mt-12 grid gap-x-8 gap-y-4 border-t border-smoke pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {c.hero.facts.map((fact) => (
+            <li key={fact} className="flex items-baseline gap-3">
+              <span aria-hidden className="text-accent-gold">
+                /
+              </span>
+              <span className="t-body text-base">{fact}</span>
+            </li>
+          ))}
+        </ul>
       </PageHeader>
 
-      {/* 2. What the Base Kit includes, and what the act sends */}
+      {/* 2. Why an EPK */}
       <Surface
         tone="ivory"
+        as="section"
+        aria-labelledby="epk-why"
+        className="section-y border-b border-smoke"
+      >
+        <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div className="max-w-3xl">
+            <p className="t-eyebrow">{c.why.eyebrow}</p>
+            <h2 id="epk-why" className="t-headline display-2 mt-4">
+              {c.why.heading}
+            </h2>
+            <p className="t-body mt-6 text-base md:text-lg">{c.why.intro}</p>
+          </div>
+          <ul className="mt-12 grid grid-cols-1 border-l border-t border-smoke md:grid-cols-2">
+            {c.why.points.map((point) => (
+              <li key={point.title} className="border-b border-r border-smoke p-8">
+                <h3 className="t-subhead text-lg">{point.title}</h3>
+                <p className="t-body mt-3 text-base md:text-lg">{point.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Surface>
+
+      {/* 3. What the Base Kit includes, and what the act sends */}
+      <Surface
+        tone="tuxedo"
         as="section"
         aria-labelledby="epk-includes"
         className="section-y border-b border-smoke"
       >
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-          <div className="grid gap-12 md:grid-cols-12 md:gap-16">
-            <div className="md:col-span-7">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-8">
               <p className="t-eyebrow">{c.includes.eyebrow}</p>
               <h2 id="epk-includes" className="t-headline display-2 mt-4">
                 {c.includes.heading}
               </h2>
-              <ul className="mt-8 space-y-3 border-t border-smoke pt-6">
+              <p className="t-body mt-6 max-w-2xl text-base md:text-lg">{c.includes.body}</p>
+              <ul className="mt-10 grid gap-x-10 gap-y-8 border-t border-smoke pt-8 sm:grid-cols-2">
                 {c.includes.items.map((item) => (
-                  <li key={item} className="flex items-baseline gap-3">
-                    <span aria-hidden className="text-smoke">
-                      /
-                    </span>
-                    <span className="t-body text-base md:text-lg">{item}</span>
+                  <li key={item.title}>
+                    <h3 className="t-subhead text-lg">{item.title}</h3>
+                    <p className="t-body mt-2 text-base">{item.body}</p>
                   </li>
                 ))}
               </ul>
-              <p className="t-body mt-8 max-w-col text-base md:text-lg">{c.includes.body}</p>
             </div>
-            <div className="md:col-span-5">
-              <h3 className="t-subhead display-3">{c.includes.sendsHeading}</h3>
-              <ul className="mt-6 space-y-3 border-t border-smoke pt-6">
-                {c.includes.sends.map((item) => (
-                  <li key={item} className="flex items-baseline gap-3">
-                    <span aria-hidden className="text-smoke">
-                      /
-                    </span>
-                    <span className="t-body text-base">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="t-body mt-6 text-base">{c.includes.sendsNote}</p>
+            <div className="space-y-8 lg:col-span-4">
+              {epkBaseKit ? (
+                <div className="border border-accent-gold p-8">
+                  <p className="t-eyebrow">{c.hero.priceLead}</p>
+                  <p className="t-headline display-1 mt-2">{formatUsd(epkBaseKit.price)}</p>
+                  <p className="t-fine mt-1 text-sm">{c.hero.priceTrail}</p>
+                  <div className="mt-6">
+                    <BuildCta label={c.hero.cta} cta="epk-includes-build" full />
+                  </div>
+                </div>
+              ) : null}
+              <div className="border border-smoke p-8">
+                <h3 className="t-subhead text-lg">{c.includes.sendsHeading}</h3>
+                <ul className="mt-4 space-y-2">
+                  {c.includes.sends.map((item) => (
+                    <li key={item} className="flex items-baseline gap-3">
+                      <span aria-hidden className="text-smoke">
+                        /
+                      </span>
+                      <span className="t-body text-base">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="t-body mt-4 text-sm">{c.includes.sendsNote}</p>
+              </div>
               <UntilDate date={epkConfig.workStartDate} shownAtBuild={startShown}>
-                <p className="t-subhead mt-8 text-lg">{c.includes.startNote}</p>
+                <p className="t-subhead text-lg">{c.includes.startNote}</p>
               </UntilDate>
-              <p className="t-body mt-4 text-sm">{c.includes.taxNote}</p>
+              <p className="t-fine text-sm">{c.includes.taxNote}</p>
             </div>
           </div>
         </div>
       </Surface>
 
-      {/* 3. How it works */}
+      {/* 4. Personalized to you */}
+      <Surface
+        tone="ivory"
+        as="section"
+        aria-labelledby="epk-personalize"
+        className="section-y border-b border-smoke"
+      >
+        <div className="mx-auto max-w-[1400px] px-5 md:px-10">
+          <div className="grid gap-12 md:grid-cols-12 md:gap-16">
+            <div className="md:col-span-6">
+              <p className="t-eyebrow">{c.personalize.eyebrow}</p>
+              <h2 id="epk-personalize" className="t-headline display-2 mt-4">
+                {c.personalize.heading}
+              </h2>
+              <p className="t-body mt-6 text-base md:text-lg">{c.personalize.body}</p>
+            </div>
+            <div className="md:col-span-6">
+              <ul className="divide-y divide-smoke border-y border-smoke">
+                {c.personalize.items.map((item) => (
+                  <li key={item} className="t-subhead py-4 text-lg">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="t-body mt-6 text-base">{c.personalize.note}</p>
+            </div>
+          </div>
+        </div>
+      </Surface>
+
+      {/* 5. How it works */}
       <Surface
         tone="tuxedo"
         as="section"
@@ -144,12 +213,12 @@ export default function EpkPage() {
         </div>
       </Surface>
 
-      {/* 4 and 5. Kit builder and inquiry form */}
+      {/* 6. Kit builder and inquiry form */}
       <Surface tone="tuxedo" as="div" className="border-b border-smoke">
         <EpkInquiry />
       </Surface>
 
-      {/* 6. FAQ */}
+      {/* 7. FAQ */}
       <Surface tone="ivory" as="section" aria-labelledby="epk-faq" className="section-y">
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <div className="grid gap-12 md:grid-cols-12 md:gap-16">
@@ -180,5 +249,21 @@ export default function EpkPage() {
         </div>
       </Surface>
     </>
+  );
+}
+
+/** The gold "build your kit" button: rests gold, hovers ivory. */
+function BuildCta({ label, cta, full = false }: { label: string; cta: string; full?: boolean }) {
+  return (
+    <CtaAnchor
+      cta={cta}
+      href="#builder"
+      className={`group inline-flex h-12 w-full items-center justify-center gap-3 bg-accent-gold px-7 t-ui text-surface-tuxedo transition-colors hover:bg-surface-ivory${full ? "" : " sm:w-auto"}`}
+    >
+      {label}
+      <span aria-hidden className="transition-transform group-hover:translate-y-0.5">
+        ↓
+      </span>
+    </CtaAnchor>
   );
 }

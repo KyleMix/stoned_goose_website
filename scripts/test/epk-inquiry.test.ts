@@ -108,7 +108,7 @@ function errorsFor(over: Record<string, unknown>): Record<string, string> {
   eq(errorsFor({ selection: { "base-kit": 1, "mystery-box": 1 } }).selection, "Unknown item: mystery-box.", "unknown item id rejected");
   eq(errorsFor({ selection: { clips: 50 } }).selection, "Vertical captioned clip must be from 0 to 10.", "out-of-range quantity rejected");
   eq(errorsFor({ selection: { "headshot-mini": 1, "headshot-extended": 1 } }).selection, "Pick one photo session at most.", "two photo sessions rejected");
-  eq(errorsFor({ selection: { "filmed-set-2cam": 1, "filmed-set-3cam": 1 } }).selection, "Pick one Filmed Set at most.", "two Filmed Sets rejected");
+  eq(errorsFor({ selection: { "filmed-set-1cam": 1, "filmed-set-2cam": 1 } }).selection, "Pick one Filmed Set at most.", "two Filmed Sets rejected");
   eq(errorsFor({ selection: undefined }).selection, "The kit selection is missing.", "missing selection rejected");
 
   eq(validateInquiry("not an object", ctx).ok, false, "a non-object body fails cleanly");

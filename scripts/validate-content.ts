@@ -300,6 +300,7 @@ const singletons: Record<string, z.ZodTypeAny> = {
   "epk/index.json": (() => {
     const line = str.min(1);
     const lines = z.array(line).min(1);
+    const point = z.array(z.object({ title: line, body: line }).strict());
     const group = z
       .object({ heading: line, hint: opt(str), notes: opt(z.array(line)) })
       .strict();
@@ -315,20 +316,27 @@ const singletons: Record<string, z.ZodTypeAny> = {
             priceLead: line,
             priceTrail: line,
             cta: line,
+            facts: lines,
           })
+          .strict(),
+        why: z
+          .object({ eyebrow: line, heading: line, intro: line, points: point.min(1) })
           .strict(),
         includes: z
           .object({
             eyebrow: line,
             heading: line,
-            items: lines,
             body: line,
+            items: point.min(1),
             sendsHeading: line,
             sends: lines,
             sendsNote: line,
             startNote: line,
             taxNote: line,
           })
+          .strict(),
+        personalize: z
+          .object({ eyebrow: line, heading: line, body: line, items: lines, note: line })
           .strict(),
         howItWorks: z.object({ eyebrow: line, heading: line, steps: lines }).strict(),
         builder: z

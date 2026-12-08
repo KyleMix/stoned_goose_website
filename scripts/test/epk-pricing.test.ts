@@ -3,7 +3,7 @@
 //
 // The rules, as sold:
 //   - At most one photo session, at most one Filmed Set.
-//   - Clips: every full group of 5 is $80, the rest $20 each.
+//   - Clips: $10 each. (Bundle pricing is supported but no item uses it.)
 //   - Rush: 25 percent of every other picked item, to the nearest dollar.
 //   - Extra retouched photos only with a photo session.
 //   - Every add-on can be ordered alone, without the Base Kit.
@@ -77,7 +77,7 @@ function errorsOf(raw: unknown): string[] {
   // The CMS saves cleared optional fields as null or "". None of them may
   // change how an item prices.
   const cleared = normalizeMenuItem({
-    id: "one-sheet", group: "extras", name: "One-sheet PDF", description: "x", price: 25,
+    id: "extra-revision", group: "extras", name: "Extra revision round", description: "x", price: 25,
     input: "checkbox", available: true, selectable: true,
     percent: null, bundle: { size: null, price: null }, choiceGroup: "", requiresChoice: null, unit: "", min: null, max: null,
   });
@@ -86,7 +86,7 @@ function errorsOf(raw: unknown): string[] {
     ["available", "description", "group", "id", "input", "name", "price", "selectable"],
     "cleared optional fields normalize to absent",
   );
-  eq(estimate({ "one-sheet": 1 }, [cleared]).total, 25, "a cleared percent does not make a percent item");
+  eq(estimate({ "extra-revision": 1 }, [cleared]).total, 25, "a cleared percent does not make a percent item");
 }
 
 // ---------------------------------------------------------------- clips
@@ -101,9 +101,9 @@ function errorsOf(raw: unknown): string[] {
   eq(quantityPrice(10, 20, { size: 5, price: 80 }), 160, "10 clips are 2 x $80");
   eq(quantityPrice(3, 15), 45, "no bundle is plain unit price");
 
-  eq(total({ clips: 7 }), 120, "clips alone, through the menu");
-  eq(estimate({ clips: 7 }, epkMenu).lines[0].detail, "5 for $80, 2 at $20", "clip line explains itself");
-  eq(estimate({ clips: 10 }, epkMenu).lines[0].detail, "2 x 5 for $80", "two bundles read as two bundles");
+  eq(total({ clips: 7 }), 70, "clips alone, through the menu: 7 at $10");
+  eq(total({ clips: 10 }), 100, "10 clips are $100, no bundle");
+  eq(estimate({ clips: 7 }, epkMenu).lines[0].detail, "7 at $10", "clip line explains itself");
 }
 
 // ---------------------------------------------------------------- rush
@@ -120,15 +120,15 @@ function errorsOf(raw: unknown): string[] {
   eq(kitAndRush.adjustments.map((a) => a.amount), [25], "rush on the Base Kit is $25");
   eq(kitAndRush.total, 125, "Base Kit plus rush is $125");
 
-  // $100 + $75 + $50 + 7 clips ($120) + $25 = $370. 25 percent is 92.50, so $93.
+  // $100 + $75 + $50 + 7 clips ($70) = $295. 25 percent is 73.75, so $74.
   const big = estimate(
-    { "base-kit": 1, "headshot-mini": 1, "filmed-set-1cam": 1, clips: 7, "one-sheet": 1, rush: 1 },
+    { "base-kit": 1, "headshot-mini": 1, "filmed-set-1cam": 1, clips: 7, rush: 1 },
     epkMenu,
   );
-  eq(big.subtotal, 370, "subtotal of everything but rush");
-  eq(big.adjustments[0].amount, 93, "rush is 25 percent of that, rounded");
-  eq(big.total, 463, "total is subtotal plus rush");
-  eq(big.lines.map((l) => l.id), ["base-kit", "headshot-mini", "filmed-set-1cam", "clips", "one-sheet"], "lines follow menu order, rush excluded");
+  eq(big.subtotal, 295, "subtotal of everything but rush");
+  eq(big.adjustments[0].amount, 74, "rush is 25 percent of that, rounded");
+  eq(big.total, 369, "total is subtotal plus rush");
+  eq(big.lines.map((l) => l.id), ["base-kit", "headshot-mini", "filmed-set-1cam", "clips"], "lines follow menu order, rush excluded");
 }
 
 // ---------------------------------------------------------------- totals
@@ -138,8 +138,8 @@ function errorsOf(raw: unknown): string[] {
   eq(total({ "headshot-session": 1, "extra-retouch": 3 }), 170, "session $125 plus 3 retouches at $15");
   eq(total({ "sizzle-reel": 1 }), 125, "an add-on alone, no Base Kit");
   eq(
-    total({ "base-kit": 1, "filmed-set-3cam": 1, "booking-form": 1, "performer-docs": 1, "extra-revision": 1 }),
-    445,
+    total({ "base-kit": 1, "filmed-set-2cam": 1, "sizzle-reel": 1, "extra-revision": 1 }),
+    375,
     "Base Kit and extras add up",
   );
   eq(total({}), 0, "nothing picked is $0");
@@ -150,7 +150,8 @@ function errorsOf(raw: unknown): string[] {
 
 {
   eq(priceLabel(item("base-kit")), "$100", "flat price label");
-  eq(priceLabel(item("clips")), "$20 each, or 5 for $80", "bundle price label");
+  eq(priceLabel(item("clips")), "$10 each", "clip price label");
+  eq(priceLabel({ ...item("clips"), bundle: { size: 5, price: 40 } }), "$10 each, or 5 for $40", "bundle price label");
   eq(priceLabel(item("extra-retouch")), "$15 each", "per-unit price label");
   eq(priceLabel(item("care-plan")), "$49 per year", "yearly price label");
   eq(priceLabel(item("rush")), "Adds 25 percent", "percent price label");
@@ -171,8 +172,8 @@ function errorsOf(raw: unknown): string[] {
 
   eq(setQuantity({}, item("clips"), 99), { clips: 10 }, "quantity clamps to max");
   eq(setQuantity({ clips: 3 }, item("clips"), -2), {}, "quantity clamps to 0 and drops");
-  eq(setQuantity({}, item("one-sheet"), 1), { "one-sheet": 1 }, "checkbox on");
-  eq(setQuantity({ "one-sheet": 1 }, item("one-sheet"), 0), {}, "checkbox off");
+  eq(setQuantity({}, item("sizzle-reel"), 1), { "sizzle-reel": 1 }, "checkbox on");
+  eq(setQuantity({ "sizzle-reel": 1 }, item("sizzle-reel"), 0), {}, "checkbox off");
 }
 
 // ---------------------------------------------------------------- checkSelection
@@ -182,7 +183,7 @@ function errorsOf(raw: unknown): string[] {
   eq(checkSelection({ clips: 5 }, epkMenu).ok, true, "an add-on alone is valid");
 
   eq(errorsOf({ "base-kit": 1, "headshot-mini": 1, "headshot-session": 1 }), ["Pick one photo session at most."], "two photo sessions rejected");
-  eq(errorsOf({ "filmed-set-1cam": 1, "filmed-set-3cam": 1 }), ["Pick one Filmed Set at most."], "two Filmed Sets rejected");
+  eq(errorsOf({ "filmed-set-1cam": 1, "filmed-set-2cam": 1 }), ["Pick one Filmed Set at most."], "two Filmed Sets rejected");
   eq(errorsOf({ "base-kit": 1, "extra-retouch": 2 }), ["Extra retouched photo needs a photo session."], "retouch without a session rejected");
   eq(errorsOf({ "base-kit": 1, "free-money": 1 }), ["Unknown item: free-money."], "unknown id rejected");
   eq(errorsOf({ "base-kit": 1, "live-music-session": 1 }), ["Live music session can't be picked."], "coming-later item rejected");

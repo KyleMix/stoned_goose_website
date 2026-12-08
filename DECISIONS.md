@@ -122,3 +122,10 @@ statuses live in CMS_AUDIT.md; this is the why.
 - **Rate limiter namespace.** `namespace_id: "1001"` must not collide with another rate limiter in the Cloudflare account.
 - **Hosting.** The endpoint only exists on the Workers deploy. Pages, Vercel and the self-hosted options serve the page with a submit that fails over to the email link.
 - **Scheduling link.** `components/epk/inquiry-form.tsx` marks where a scheduling link goes (`SCHEDULING LINK GOES HERE`). No scheduler was integrated, per the brief.
+
+## Revision, owner feedback (2026-12-08)
+
+- Page reorganized to sell first: hero with quick facts, why an EPK, what the Base Kit gets you (with a price card), personalization, how it works, builder and form, FAQ. Same five colors and type roles; the layout is new to this page.
+- The booker list is now front and center: the Base Kit includes a spot on the EPK list we send to bookers and managers filling spots and festivals (owner-stated fact).
+- One-sheet PDF folded into the Base Kit (in the zip and as a download on the EPK page). Removed the 3 camera Filmed Set, the booking form and avails calendar, and performer documents. Clips are $10 each with no bundle.
+- New extras are not added until the owner sets prices: no invented prices.

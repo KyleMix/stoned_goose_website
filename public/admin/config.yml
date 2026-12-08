@@ -469,19 +469,43 @@ collections:
               - { name: priceLead, label: Words above the price, widget: string, pattern: ['^[^—]*$', 'No em dashes.'], hint: 'The price itself comes from the Base Kit in the EPK menu.' }
               - { name: priceTrail, label: Words under the price, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: cta, label: Button text, widget: string, pattern: ['^[^—]*$', 'No em dashes.'], hint: 'Never "buy", "checkout" or "pay".' }
+              - { name: facts, label: Quick facts under the button, widget: list, field: { name: fact, label: Fact, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] } }
+          - name: why
+            label: Why an EPK
+            widget: object
+            fields:
+              - { name: eyebrow, label: Tiny top line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: heading, label: Heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: intro, label: Intro, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - name: points
+                label: Reasons
+                label_singular: Reason
+                widget: list
+                fields: &epk_point_fields
+                  - { name: title, label: Title, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
+                  - { name: body, label: Explanation, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
           - name: includes
             label: What the Base Kit includes
             widget: object
             fields:
               - { name: eyebrow, label: Tiny top line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: heading, label: Heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
-              - { name: items, label: What you get, widget: list, field: { name: item, label: Line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] } }
-              - { name: body, label: Paragraph, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: body, label: Intro, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: items, label: What you get, label_singular: Item, widget: list, fields: *epk_point_fields }
               - { name: sendsHeading, label: What you send, heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: sends, label: What you send, widget: list, field: { name: item, label: Line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] } }
               - { name: sendsNote, label: What you send, note, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: startNote, label: Start date line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'], hint: 'Hides itself from the work start date (EPK config) on.' }
               - { name: taxNote, label: Tax note, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+          - name: personalize
+            label: Personalized to you
+            widget: object
+            fields:
+              - { name: eyebrow, label: Tiny top line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: heading, label: Heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: body, label: Paragraph, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: items, label: What they can pick, widget: list, field: { name: item, label: Line, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] } }
+              - { name: note, label: Note under the list, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
           - name: howItWorks
             label: How it works
             widget: object
@@ -503,7 +527,7 @@ collections:
                   - { name: kit, label: Kit, widget: object, fields: &epk_group_fields [ { name: heading, label: Heading, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }, { name: hint, label: Hint under the heading, widget: string, required: false, pattern: ['^[^—]*$', 'No em dashes.'] }, { name: notes, label: Notes under the items, widget: list, required: false, field: { name: note, label: Note, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] } } ] }
                   - { name: photos, label: Photos, widget: object, fields: *epk_group_fields }
                   - { name: video, label: Video, widget: object, fields: *epk_group_fields }
-                  - { name: extras, label: Page extras, widget: object, fields: *epk_group_fields }
+                  - { name: extras, label: Extras, widget: object, fields: *epk_group_fields }
                   - { name: after, label: After your kit is live, widget: object, fields: *epk_group_fields }
               - name: choiceGroups
                 label: Pick-one groups
@@ -514,7 +538,7 @@ collections:
                   - { name: id, label: Choice group id, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase words joined by hyphens.'] }
                   - { name: legend, label: Label above the options, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
                   - { name: none, label: The "none" option, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
-              - { name: bookedActsNote, label: Note on 2 and 3 camera sets, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
+              - { name: bookedActsNote, label: Note on the 2 camera set, widget: text, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: requiresSessionNote, label: Note when a photo session is needed first, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: quantityLabel, label: Quantity label, widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }
               - { name: fewerLabel, label: Minus button (screen readers), widget: string, pattern: ['^[^—]*$', 'No em dashes.'] }

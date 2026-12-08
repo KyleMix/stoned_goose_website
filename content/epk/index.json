@@ -1,29 +1,84 @@
 {
   "meta": {
     "title": "Electronic Press Kit",
-    "description": "An electronic press kit for comics, musicians, actors and hosts. A page on the Stoned Goose site plus one organized zip file, from $100 before sales tax."
+    "description": "An electronic press kit for comics, musicians, actors and hosts: your own page on the Stoned Goose site, sent to bookers and managers, personalized to you. From $100 before sales tax."
   },
   "hero": {
-    "eyebrow": "For performers",
-    "titleLead": "Send bookers",
+    "eyebrow": "Electronic press kit",
+    "titleLead": "Get booked off",
     "titleEmphasis": "one link",
-    "body": "We turn the photos, video, credits and bio you already have into an electronic press kit: a page on the Stoned Goose website and one organized zip file.",
-    "priceLead": "Starts at",
+    "body": "An EPK is the link a booker opens to decide if you get the spot: your clips, photos, bio and credits on one clean page. We build it, host it on the Stoned Goose website, and send it to bookers and managers filling lineups.",
+    "priceLead": "Base Kit",
     "priceTrail": "before sales tax.",
-    "cta": "Build your kit"
+    "cta": "Build your kit",
+    "facts": [
+      "Ready 5 days after your files arrive",
+      "Hosted on our site, free for the first year",
+      "Sent to bookers and managers on our EPK list",
+      "Personalized to your look"
+    ]
+  },
+  "why": {
+    "eyebrow": "Why an EPK",
+    "heading": "Make the yes easy",
+    "intro": "Bookers filling a lineup are sorting through a lot of names. The act with everything in one place is the one that gets a real look.",
+    "points": [
+      {
+        "title": "One link, everything they ask for",
+        "body": "Clips, photos, bio, credits, quotes and contact info on one page. No attachments, no digging, no back and forth."
+      },
+      {
+        "title": "In front of people who book",
+        "body": "Your EPK lives on the Stoned Goose website, and we send our EPK list to bookers and managers looking to fill spots and festival lineups."
+      },
+      {
+        "title": "Looks like you, not a template",
+        "body": "Your colors, your type, your words. We build it around how you want to come across."
+      },
+      {
+        "title": "Ready when they ask",
+        "body": "Festival applications, club submissions, a manager who wants your materials. Send one link and get back to writing."
+      }
+    ]
   },
   "includes": {
     "eyebrow": "The Base Kit",
     "heading": "What you get",
+    "body": "Send us what you already have. We turn it into a finished kit that is hosted, shareable and working for you.",
     "items": [
-      "A landing page for your EPK on the Stoned Goose website.",
-      "One organized zip file of your materials.",
-      "Your videos hosted unlisted on the Stoned Goose YouTube channel and embedded on your page.",
-      "One round of fixes.",
-      "Free hosting for the first year.",
-      "Delivered 5 days after we receive your files."
+      {
+        "title": "Your own EPK page",
+        "body": "A page on stonedgooseproductions.com that looks right on a phone or a laptop. Hosting is free for the first year."
+      },
+      {
+        "title": "A spot on our booker list",
+        "body": "We add you to the EPK list we send to bookers and managers looking to fill spots and festivals."
+      },
+      {
+        "title": "Personalized to you",
+        "body": "Your color scheme, your type, your wording, laid out the way you want."
+      },
+      {
+        "title": "One-sheet PDF",
+        "body": "Your act on one printable page. It comes in your zip and as a download link on your EPK page."
+      },
+      {
+        "title": "One organized zip",
+        "body": "Photos, bio, credits and your one-sheet, named and sorted, so a booker gets everything in one download."
+      },
+      {
+        "title": "Your videos, hosted",
+        "body": "Uploaded unlisted to the Stoned Goose YouTube channel and playing right on your page."
+      },
+      {
+        "title": "One round of fixes",
+        "body": "See it, tell us what to change, and we change it."
+      },
+      {
+        "title": "Done in 5 days",
+        "body": "Delivered 5 days after your files arrive."
+      }
     ],
-    "body": "It takes what you already have and makes it a professional product, with one place to send bookers.",
     "sendsHeading": "What you send",
     "sends": [
       "Photos",
@@ -34,6 +89,19 @@
     "sendsNote": "We organize all of it into the kit. There is no charge for anything you provide. We charge only for work we produce.",
     "startNote": "Work begins January 1, 2027.",
     "taxNote": "All prices are before sales tax. Every add-on can be ordered alone, without the Base Kit."
+  },
+  "personalize": {
+    "eyebrow": "Made to match you",
+    "heading": "Your kit, your look",
+    "body": "No template with your name swapped in. We can personalize your kit in any way that fits what you need, so it looks and reads like your act.",
+    "items": [
+      "Color scheme",
+      "Fonts and text style",
+      "Wording and tone",
+      "Layout, and what a booker sees first",
+      "Which clips and photos lead"
+    ],
+    "note": "Tell us what you have in mind in the notes on your inquiry, or when we follow up."
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -50,29 +118,29 @@
   "builder": {
     "eyebrow": "Kit builder",
     "heading": "Build your kit",
-    "intro": "Start with the Base Kit or skip it. Every add-on can be ordered alone.",
+    "intro": "Start with the Base Kit, then add what you are missing. Every add-on can be ordered alone.",
     "groups": {
       "kit": {
-        "heading": "Kit",
+        "heading": "Base Kit",
         "hint": "",
         "notes": []
       },
       "photos": {
         "heading": "Photos",
-        "hint": "Choose one session at most.",
+        "hint": "Need new photos? Pick one session.",
         "notes": [
           "Headshot sessions happen on a monthly shoot day. We confirm the date at follow-up."
         ]
       },
       "video": {
         "heading": "Video",
-        "hint": "Filmed and mixed by Stoned Goose. Choose one Filmed Set at most.",
+        "hint": "Filmed and edited by Stoned Goose. Pick one Filmed Set at most.",
         "notes": [
           "Clips, videos, and photos you already have are added to your kit free. The clip and sizzle prices are for edits we make."
         ]
       },
       "extras": {
-        "heading": "Page extras",
+        "heading": "Extras",
         "hint": "",
         "notes": []
       },
@@ -179,6 +247,10 @@
     "heading": "Questions",
     "items": [
       {
+        "q": "What is an EPK?",
+        "a": "An electronic press kit: one link with your clips, photos, bio, credits and contact info, made for bookers, managers and festivals."
+      },
+      {
         "q": "Is this a purchase?",
         "a": "No. It is an inquiry. You pay after we send an invoice."
       },
@@ -187,16 +259,24 @@
         "a": "Any photos, videos, and clips you have, and a bio you write. We organize it all at no extra charge."
       },
       {
-        "q": "Where does my EPK live?",
-        "a": "On a page at stonedgooseproductions.com, with your video unlisted on our YouTube channel."
+        "q": "Where does my EPK live, and who sees it?",
+        "a": "On a page at stonedgooseproductions.com, with your videos unlisted on our YouTube channel. We also send our EPK list to bookers and managers looking to fill spots and festival lineups."
+      },
+      {
+        "q": "Can it match my style?",
+        "a": "Yes. Colors, fonts, wording and layout are all yours to pick. Tell us what you want and we build around it."
+      },
+      {
+        "q": "What is a sizzle reel?",
+        "a": "A 60 to 90 second highlight video of your best moments, cut fast, so a booker gets your act in about a minute."
       },
       {
         "q": "What if I have no photos or video?",
-        "a": "Add a headshot session or a Filmed Set from the menu."
+        "a": "Add a headshot session or a Filmed Set in the kit builder."
       },
       {
-        "q": "Does buying a kit get me booked on a show?",
-        "a": "No. Stage time is never for sale."
+        "q": "Does a kit get me booked on a show?",
+        "a": "No. Stage time is never for sale. Our EPK list puts you in front of bookers. The booking is up to them."
       },
       {
         "q": "When does work start?",

@@ -44,7 +44,7 @@ export function formatUsd(amount: number): string {
 /**
  * Price of `quantity` of a per-unit item. With a bundle, every full group of
  * `bundle.size` costs `bundle.price` and the remainder costs `unitPrice` each:
- * 7 clips at $20, 5 for $80, is $80 + 2 x $20 = $120.
+ * 7 items at $20, 5 for $80, is $80 + 2 x $20 = $120.
  */
 export function quantityPrice(
   quantity: number,
@@ -63,7 +63,7 @@ export function percentOf(subtotal: number, percent: number): number {
   return Math.round((subtotal * percent) / 100);
 }
 
-/** The display price on an item: "$100", "$20 each, or 5 for $80", "$49 per year". */
+/** The display price on an item: "$100", "$10 each", "$49 per year". */
 export function priceLabel(item: EpkMenuItem): string {
   if (item.percent !== undefined) return `Adds ${item.percent} percent`;
   const base = formatUsd(item.price);
