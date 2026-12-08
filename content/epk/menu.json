@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "id": "base-kit",
+      "group": "kit",
+      "name": "Base Kit",
+      "description": "A landing page for your EPK on the Stoned Goose website, plus one organized zip file of your materials. One round of fixes and free hosting for the first year.",
+      "price": 100,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true,
+      "defaultSelected": true
+    },
+    {
+      "id": "headshot-mini",
+      "group": "photos",
+      "name": "Headshot Mini",
+      "description": "15 minutes, 1 look, 2 retouched photos.",
+      "price": 75,
+      "input": "choice",
+      "choiceGroup": "photo-session",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "headshot-session",
+      "group": "photos",
+      "name": "Headshot Session",
+      "description": "30 minutes, 2 looks, 5 retouched photos.",
+      "price": 125,
+      "input": "choice",
+      "choiceGroup": "photo-session",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "headshot-extended",
+      "group": "photos",
+      "name": "Extended Session",
+      "description": "60 minutes, 3 looks, 10 retouched photos.",
+      "price": 195,
+      "input": "choice",
+      "choiceGroup": "photo-session",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "extra-retouch",
+      "group": "photos",
+      "name": "Extra retouched photo",
+      "description": "More retouched shots from your session.",
+      "price": 15,
+      "input": "quantity",
+      "unit": "each",
+      "min": 0,
+      "max": 10,
+      "requiresChoice": "photo-session",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "filmed-set-1cam",
+      "group": "video",
+      "name": "Filmed Set, 1 camera",
+      "description": "Mixed board and crowd audio, trimmed, unlisted link in 72 hours. At a Stoned Goose show, or our open mic once it is back.",
+      "price": 50,
+      "input": "choice",
+      "choiceGroup": "filmed-set",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "filmed-set-2cam",
+      "group": "video",
+      "name": "Filmed Set, 2 cameras",
+      "description": "At a Stoned Goose show. Mixed audio, unedited submission tape plus a promo edit, one free retake.",
+      "price": 125,
+      "input": "choice",
+      "choiceGroup": "filmed-set",
+      "bookedActsOnly": true,
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "filmed-set-3cam",
+      "group": "video",
+      "name": "Filmed Set, 3 cameras",
+      "description": "Up to 20 minutes at a ticketed show. Isolated audio mix, unedited submission tape plus a multicam edit, one free retake.",
+      "price": 250,
+      "input": "choice",
+      "choiceGroup": "filmed-set",
+      "bookedActsOnly": true,
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "clips",
+      "group": "video",
+      "name": "Vertical captioned clip",
+      "description": "Cut by us from your footage.",
+      "price": 20,
+      "input": "quantity",
+      "unit": "each",
+      "min": 0,
+      "max": 10,
+      "bundle": { "size": 5, "price": 80 },
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "sizzle-reel",
+      "group": "video",
+      "name": "Sizzle reel",
+      "description": "60 to 90 seconds.",
+      "price": 125,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "one-sheet",
+      "group": "extras",
+      "name": "One-sheet PDF",
+      "description": "Built from your page.",
+      "price": 25,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "booking-form",
+      "group": "extras",
+      "name": "Booking form and avails calendar",
+      "description": "On your page.",
+      "price": 30,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "performer-docs",
+      "group": "extras",
+      "name": "Performer documents",
+      "description": "Tech rider and stage plot, set sheet, or formatted resume.",
+      "price": 40,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "extra-revision",
+      "group": "extras",
+      "name": "Extra revision round",
+      "description": "One more round of fixes.",
+      "price": 25,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "rush",
+      "group": "extras",
+      "name": "Rush delivery, 72 hours",
+      "description": "Adds 25 percent of everything else you pick.",
+      "price": 0,
+      "percent": 25,
+      "input": "checkbox",
+      "available": true,
+      "selectable": true
+    },
+    {
+      "id": "refresh",
+      "group": "after",
+      "name": "Refresh",
+      "description": "New tape, photos, or credits.",
+      "price": 35,
+      "input": "info",
+      "unit": "each",
+      "available": true,
+      "selectable": false
+    },
+    {
+      "id": "care-plan",
+      "group": "after",
+      "name": "Care plan after year one",
+      "description": "Your page stays live, plus 2 refreshes.",
+      "price": 49,
+      "input": "info",
+      "unit": "year",
+      "available": true,
+      "selectable": false
+    },
+    {
+      "id": "live-music-session",
+      "group": "later",
+      "name": "Live music session",
+      "description": "2 songs, 3 cameras, multitrack mix.",
+      "price": 295,
+      "input": "checkbox",
+      "available": false,
+      "selectable": true
+    },
+    {
+      "id": "actor-reel",
+      "group": "later",
+      "name": "Actor reel edit",
+      "description": "From existing footage, up to 2 minutes.",
+      "price": 100,
+      "input": "checkbox",
+      "available": false,
+      "selectable": true
+    },
+    {
+      "id": "monologue-filming",
+      "group": "later",
+      "name": "Monologue or scene filming",
+      "description": "2 pieces, 2 cameras.",
+      "price": 150,
+      "input": "checkbox",
+      "available": false,
+      "selectable": true
+    }
+  ]
+}

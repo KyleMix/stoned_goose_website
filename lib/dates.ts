@@ -217,3 +217,20 @@ export function isStillListed(
   const today = venueDateKey(now, timeZone);
   return show !== null && today !== null && show >= today;
 }
+
+/**
+ * Whether `now` falls before the calendar day `day` ("2027-01-01") in Pacific,
+ * the site zone. On that day and after, it is false.
+ *
+ * For copy that stops being true on a date, like the EPK page's "Work begins
+ * January 1, 2027." A static export freezes whatever the build saw, so pages
+ * check this again in the browser (components/epk/until-date.tsx), and the
+ * Worker checks it per request for the confirmation email. An unparseable
+ * `day` counts as passed, so a bad CMS value hides the line rather than
+ * pinning it up forever.
+ */
+export function isBeforeSiteDate(day: string, now: number = Date.now()): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day.trim())) return false;
+  const today = venueDateKey(now, SITE_TIME_ZONE);
+  return today !== null && today < day.trim();
+}

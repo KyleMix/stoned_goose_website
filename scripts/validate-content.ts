@@ -13,6 +13,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { z } from "zod";
 import { isReservedSlug } from "../lib/reserved-slugs";
+import { normalizeMenuItem } from "../content/epk";
 
 const ROOT = process.cwd();
 const errors: string[] = [];
@@ -291,6 +292,209 @@ const singletons: Record<string, z.ZodTypeAny> = {
       ),
       topSections: blocks,
       bottomSections: blocks,
+    })
+    .strict(),
+
+  // /epk page copy and config. Everything the page renders is required, so a
+  // field cleared in the CMS fails the build rather than shipping a blank.
+  "epk/index.json": (() => {
+    const line = str.min(1);
+    const lines = z.array(line).min(1);
+    const group = z
+      .object({ heading: line, hint: opt(str), notes: opt(z.array(line)) })
+      .strict();
+    return z
+      .object({
+        meta: z.object({ title: line, description: line }).strict(),
+        hero: z
+          .object({
+            eyebrow: line,
+            titleLead: line,
+            titleEmphasis: line,
+            body: line,
+            priceLead: line,
+            priceTrail: line,
+            cta: line,
+          })
+          .strict(),
+        includes: z
+          .object({
+            eyebrow: line,
+            heading: line,
+            items: lines,
+            body: line,
+            sendsHeading: line,
+            sends: lines,
+            sendsNote: line,
+            startNote: line,
+            taxNote: line,
+          })
+          .strict(),
+        howItWorks: z.object({ eyebrow: line, heading: line, steps: lines }).strict(),
+        builder: z
+          .object({
+            eyebrow: line,
+            heading: line,
+            intro: line,
+            groups: z
+              .object({ kit: group, photos: group, video: group, extras: group, after: group })
+              .strict(),
+            choiceGroups: z.array(
+              z.object({ id: line, legend: line, none: line }).strict(),
+            ),
+            bookedActsNote: line,
+            requiresSessionNote: line,
+            quantityLabel: line,
+            fewerLabel: line,
+            moreLabel: line,
+          })
+          .strict(),
+        summary: z
+          .object({
+            heading: line,
+            empty: line,
+            subtotalLabel: line,
+            totalLabel: line,
+            note: line,
+            mobileTotalLabel: line,
+            mobileButton: line,
+            selectionError: line,
+          })
+          .strict(),
+        form: z
+          .object({
+            eyebrow: line,
+            heading: line,
+            intro: line,
+            nameLabel: line,
+            actNameLabel: line,
+            emailLabel: line,
+            phoneLabel: line,
+            phoneHint: line,
+            cityStateLabel: line,
+            cityStatePlaceholder: line,
+            performerTypeLabel: line,
+            performerTypePlaceholder: line,
+            performerTypes: z
+              .object({ comedian: line, musician: line, actor: line, host: line, other: line })
+              .strict(),
+            hasPhotosLabel: line,
+            hasVideoLabel: line,
+            yesLabel: line,
+            noLabel: line,
+            noPhotosHint: line,
+            noVideoHint: line,
+            linkLabel: line,
+            linkPlaceholder: line,
+            notesLabel: line,
+            notesPlaceholder: line,
+            followUpLabel: line,
+            followUpEmail: line,
+            followUpCall: line,
+            callWindowsLabel: line,
+            consentLabel: line,
+            // Buttons never say buy, checkout, or pay: this is an inquiry.
+            submitLabel: line.refine(
+              (v) => !/\b(buy|checkout|pay)\b/i.test(v),
+              'the send button must not say "buy", "checkout" or "pay"',
+            ),
+            sendingLabel: line,
+            errorText: line,
+            rateLimitedText: line,
+            noScriptText: line,
+          })
+          .strict(),
+        confirmation: z
+          .object({
+            heading: line,
+            body: line,
+            followUpEmail: line,
+            followUpCall: line,
+            nextStepsHeading: line,
+            nextStepsLead: line,
+            nextSteps: lines,
+            startNote: line,
+          })
+          .strict(),
+        email: z
+          .object({
+            notificationSubject: line,
+            greeting: line,
+            intro: line,
+            selectionsHeading: line,
+            followUpHeading: line,
+            nextStepsHeading: line,
+            closing: line,
+            signature: line,
+          })
+          .strict(),
+        faq: z
+          .object({
+            eyebrow: line,
+            heading: line,
+            items: z
+              .array(z.object({ q: line, a: line, untilWorkStarts: opt(bool) }).strict())
+              .min(1),
+          })
+          .strict(),
+        config: z
+          .object({
+            workStartDate: str.regex(/^\d{4}-\d{2}-\d{2}$/, "work start date must be YYYY-MM-DD"),
+            responseTime: line,
+            callTimeZoneLabel: line,
+            callWindows: z
+              .array(
+                z
+                  .object({
+                    id: str.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "call window id must be lowercase-with-dashes"),
+                    label: line,
+                  })
+                  .strict(),
+              )
+              .min(1, "at least one call window, or nobody can ask for a call"),
+          })
+          .strict(),
+      })
+      .strict();
+  })(),
+
+  // /epk menu. Prices are whole dollars; the page and the Worker both price
+  // from this file. Cross-item rules (unique ids, choice groups, ranges) are
+  // checked in validateEpkMenu below.
+  "epk/menu.json": z
+    .object({
+      items: z
+        .array(
+          z
+            .object({
+              id: str.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be lowercase-with-dashes"),
+              group: z.enum(["kit", "photos", "video", "extras", "after", "later"]),
+              name: str.min(1),
+              description: str.min(1),
+              price: z.number().int("price must be whole dollars").min(0),
+              input: z.enum(["checkbox", "choice", "quantity", "info"]),
+              available: bool,
+              selectable: bool,
+              defaultSelected: opt(bool),
+              choiceGroup: opt(str),
+              unit: opt(z.enum(["each", "year"])),
+              min: opt(z.number().int().min(0)),
+              max: opt(z.number().int().min(0)),
+              bundle: opt(
+                z
+                  .object({
+                    size: opt(z.number().int().min(2)),
+                    price: opt(z.number().int().min(0)),
+                  })
+                  .strict(),
+              ),
+              requiresChoice: opt(str),
+              percent: opt(z.number().int().min(1).max(100)),
+              bookedActsOnly: opt(bool),
+            })
+            .strict(),
+        )
+        .min(1),
     })
     .strict(),
 
@@ -642,6 +846,49 @@ function validateNews() {
   }
 }
 
+// The EPK menu's cross-item rules, which a per-item schema cannot see. Run on
+// the normalized menu (content/epk.ts), exactly as the page and Worker see it.
+function validateEpkMenu() {
+  const file = join(ROOT, "content", "epk", "menu.json");
+  const copyFile = join(ROOT, "content", "epk", "index.json");
+  if (!existsSync(file) || !existsSync(copyFile)) return;
+  let rawItems: Record<string, unknown>[];
+  let copy: { builder?: { choiceGroups?: { id?: string }[] } };
+  try {
+    rawItems = (JSON.parse(readFileSync(file, "utf8")).items ?? []) as Record<string, unknown>[];
+    copy = JSON.parse(readFileSync(copyFile, "utf8"));
+  } catch {
+    return; // Already reported by validateSingletons.
+  }
+  const items = rawItems.map(normalizeMenuItem);
+  const seen = new Set<string>();
+  const choiceGroups = new Set(items.filter((i) => i.choiceGroup).map((i) => i.choiceGroup as string));
+  const labelled = new Set((copy.builder?.choiceGroups ?? []).map((g) => g.id));
+
+  for (const item of items) {
+    const at = `item "${item.id}"`;
+    if (seen.has(item.id)) fail(file, `${at}: duplicate id`);
+    seen.add(item.id);
+    if (item.input === "choice" && !item.choiceGroup) fail(file, `${at}: a choice item needs a choice group`);
+    if (item.input !== "choice" && item.choiceGroup) fail(file, `${at}: only choice items take a choice group`);
+    if (item.choiceGroup && item.available && !labelled.has(item.choiceGroup)) {
+      fail(file, `${at}: choice group "${item.choiceGroup}" has no label under EPK page copy, Kit builder, Pick-one groups`);
+    }
+    if (item.input === "quantity") {
+      if (item.min === undefined || item.max === undefined) fail(file, `${at}: a quantity item needs a smallest and largest quantity`);
+      else if (item.min > item.max) fail(file, `${at}: smallest quantity is above the largest`);
+    }
+    if (item.percent !== undefined && (item.input !== "checkbox" || item.price !== 0)) {
+      fail(file, `${at}: a percent item is a checkbox with price 0`);
+    }
+    if (item.requiresChoice && !choiceGroups.has(item.requiresChoice)) {
+      fail(file, `${at}: needs choice group "${item.requiresChoice}", which no item has`);
+    }
+    if (item.input === "info" && item.selectable) fail(file, `${at}: an info item cannot be pickable`);
+    if (item.group === "after" && item.selectable) fail(file, `${at}: "after" items are information only`);
+  }
+}
+
 // House rule: no em dashes anywhere in editable content.
 function validateNoEmDashes() {
   const base = join(ROOT, "content");
@@ -667,6 +914,7 @@ function validateNoEmDashes() {
 validateSingletons();
 validateCollections();
 validateNews();
+validateEpkMenu();
 validateNoEmDashes();
 
 if (errors.length > 0) {

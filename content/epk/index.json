@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "Electronic Press Kit",
+    "description": "An electronic press kit for comics, musicians, actors and hosts. A page on the Stoned Goose site plus one organized zip file, from $100 before sales tax."
+  },
+  "hero": {
+    "eyebrow": "For performers",
+    "titleLead": "Send bookers",
+    "titleEmphasis": "one link",
+    "body": "We turn the photos, video, credits and bio you already have into an electronic press kit: a page on the Stoned Goose website and one organized zip file.",
+    "priceLead": "Starts at",
+    "priceTrail": "before sales tax.",
+    "cta": "Build your kit"
+  },
+  "includes": {
+    "eyebrow": "The Base Kit",
+    "heading": "What you get",
+    "items": [
+      "A landing page for your EPK on the Stoned Goose website.",
+      "One organized zip file of your materials.",
+      "Your videos hosted unlisted on the Stoned Goose YouTube channel and embedded on your page.",
+      "One round of fixes.",
+      "Free hosting for the first year.",
+      "Delivered 5 days after we receive your files."
+    ],
+    "body": "It takes what you already have and makes it a professional product, with one place to send bookers.",
+    "sendsHeading": "What you send",
+    "sends": [
+      "Photos",
+      "Videos and clips",
+      "A bio you write yourself",
+      "Credits, quotes, and links"
+    ],
+    "sendsNote": "We organize all of it into the kit. There is no charge for anything you provide. We charge only for work we produce.",
+    "startNote": "Work begins January 1, 2027.",
+    "taxNote": "All prices are before sales tax. Every add-on can be ordered alone, without the Base Kit."
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "heading": "Inquiry first. Invoice second.",
+    "steps": [
+      "Build your kit below and send the inquiry.",
+      "We follow up by email or a call, your pick.",
+      "We send an invoice.",
+      "Your kit is booked when payment goes through.",
+      "You get the intake form to send your files.",
+      "We build it and deliver."
+    ]
+  },
+  "builder": {
+    "eyebrow": "Kit builder",
+    "heading": "Build your kit",
+    "intro": "Start with the Base Kit or skip it. Every add-on can be ordered alone.",
+    "groups": {
+      "kit": {
+        "heading": "Kit",
+        "hint": "",
+        "notes": []
+      },
+      "photos": {
+        "heading": "Photos",
+        "hint": "Choose one session at most.",
+        "notes": [
+          "Headshot sessions happen on a monthly shoot day. We confirm the date at follow-up."
+        ]
+      },
+      "video": {
+        "heading": "Video",
+        "hint": "Filmed and mixed by Stoned Goose. Choose one Filmed Set at most.",
+        "notes": [
+          "Clips, videos, and photos you already have are added to your kit free. The clip and sizzle prices are for edits we make."
+        ]
+      },
+      "extras": {
+        "heading": "Page extras",
+        "hint": "",
+        "notes": []
+      },
+      "after": {
+        "heading": "After your kit is live",
+        "hint": "For later. Not part of this inquiry.",
+        "notes": []
+      }
+    },
+    "choiceGroups": [
+      {
+        "id": "photo-session",
+        "legend": "Photo session",
+        "none": "No session"
+      },
+      {
+        "id": "filmed-set",
+        "legend": "Filmed Set",
+        "none": "No Filmed Set"
+      }
+    ],
+    "bookedActsNote": "Only for acts already booked on a Stoned Goose show. Stage time is never for sale.",
+    "requiresSessionNote": "Pick a photo session first.",
+    "quantityLabel": "How many",
+    "fewerLabel": "One fewer",
+    "moreLabel": "One more"
+  },
+  "summary": {
+    "heading": "Your kit",
+    "empty": "Nothing picked yet.",
+    "subtotalLabel": "Subtotal",
+    "totalLabel": "Estimated total, before sales tax",
+    "note": "This is an inquiry, not a purchase. Nothing is charged on this site.",
+    "mobileTotalLabel": "Estimate",
+    "mobileButton": "See summary",
+    "selectionError": "Pick at least one item in the kit builder."
+  },
+  "form": {
+    "eyebrow": "Inquiry",
+    "heading": "Send the inquiry",
+    "intro": "Tell us who you are and how to reach you. We reply, then send an invoice. Nothing is charged here.",
+    "nameLabel": "Your name",
+    "actNameLabel": "Stage or act name",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "phoneHint": "Required if you want a call.",
+    "cityStateLabel": "City and state",
+    "cityStatePlaceholder": "Olympia, WA",
+    "performerTypeLabel": "What you do",
+    "performerTypePlaceholder": "Pick one",
+    "performerTypes": {
+      "comedian": "Comedian",
+      "musician": "Musician or band",
+      "actor": "Actor",
+      "host": "Host",
+      "other": "Other"
+    },
+    "hasPhotosLabel": "I already have photos",
+    "hasVideoLabel": "I already have video of a set",
+    "yesLabel": "Yes",
+    "noLabel": "No",
+    "noPhotosHint": "No photos yet? Add a headshot session in the Photos part of the kit builder.",
+    "noVideoHint": "No video of a set? Add a Filmed Set in the Video part of the kit builder.",
+    "linkLabel": "Link to your site or main social",
+    "linkPlaceholder": "https://",
+    "notesLabel": "Notes",
+    "notesPlaceholder": "Anything we should know. Deadlines, a booker waiting on you, whatever.",
+    "followUpLabel": "How should we follow up?",
+    "followUpEmail": "Email me.",
+    "followUpCall": "Call me.",
+    "callWindowsLabel": "When can we call?",
+    "consentLabel": "I understand this is an inquiry, not a purchase. Stoned Goose will contact me and send an invoice before any work begins.",
+    "submitLabel": "Send my inquiry",
+    "sendingLabel": "Sending...",
+    "errorText": "That didn't send. Email us and we'll pick it up there:",
+    "rateLimitedText": "Too many tries from here. Wait a minute and send it again.",
+    "noScriptText": "The kit builder needs JavaScript. Email us what you want and we will take it from there:"
+  },
+  "confirmation": {
+    "heading": "Inquiry sent.",
+    "body": "Here is what you sent. A copy is on its way to your inbox.",
+    "followUpEmail": "We will follow up by email.",
+    "followUpCall": "We will call you. Windows you picked:",
+    "nextStepsHeading": "What happens next",
+    "nextStepsLead": "We follow up within",
+    "nextSteps": [
+      "Then we send an invoice.",
+      "Your kit is booked once payment goes through."
+    ],
+    "startNote": "Work begins January 1, 2027."
+  },
+  "email": {
+    "notificationSubject": "EPK inquiry",
+    "greeting": "Thanks",
+    "intro": "We got your EPK inquiry. Here is what you sent.",
+    "selectionsHeading": "Your kit",
+    "followUpHeading": "How we will follow up",
+    "nextStepsHeading": "What happens next",
+    "closing": "This is an inquiry, not a purchase. Nothing has been charged. Reply to this email if anything above is wrong.",
+    "signature": "Stoned Goose Productions"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "Questions",
+    "items": [
+      {
+        "q": "Is this a purchase?",
+        "a": "No. It is an inquiry. You pay after we send an invoice."
+      },
+      {
+        "q": "What do I send?",
+        "a": "Any photos, videos, and clips you have, and a bio you write. We organize it all at no extra charge."
+      },
+      {
+        "q": "Where does my EPK live?",
+        "a": "On a page at stonedgooseproductions.com, with your video unlisted on our YouTube channel."
+      },
+      {
+        "q": "What if I have no photos or video?",
+        "a": "Add a headshot session or a Filmed Set from the menu."
+      },
+      {
+        "q": "Does buying a kit get me booked on a show?",
+        "a": "No. Stage time is never for sale."
+      },
+      {
+        "q": "When does work start?",
+        "a": "January 1, 2027.",
+        "untilWorkStarts": true
+      },
+      {
+        "q": "Is sales tax included?",
+        "a": "No. Prices are before sales tax."
+      }
+    ]
+  },
+  "config": {
+    "workStartDate": "2027-01-01",
+    "responseTime": "2 business days",
+    "callTimeZoneLabel": "All times Pacific.",
+    "callWindows": [
+      {
+        "id": "weekday-evenings",
+        "label": "Weekday evenings"
+      },
+      {
+        "id": "saturday-daytime",
+        "label": "Saturday daytime"
+      },
+      {
+        "id": "sunday-daytime",
+        "label": "Sunday daytime"
+      }
+    ]
+  }
+}
