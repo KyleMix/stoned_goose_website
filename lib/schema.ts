@@ -18,6 +18,7 @@ import type {
   Offer,
   Place,
   Product as SchemaProduct,
+  Service,
   VideoObject,
   WithContext,
 } from "schema-dts";
@@ -25,6 +26,8 @@ import type { Show } from "@/content/shows";
 import type { Product } from "@/content/shop";
 import type { NormalizedVideo } from "@/lib/videos";
 import { site } from "@/content/site";
+import type { EpkMenuItem } from "@/content/epk";
+import { priceLabel } from "@/lib/epk/pricing";
 
 // Canonical production origin. Hard-coded so the @id graph node and absolute
 // URLs stay stable regardless of the build environment.
@@ -231,6 +234,7 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   about: "About",
   book: "Book Us",
   sponsor: "Sponsor a Show",
+  epk: "Electronic Press Kit",
   shop: "Shop",
   contact: "Contact",
 };
@@ -324,4 +328,69 @@ export function buildProductSchema(product: Product): WithContext<SchemaProduct>
   }
 
   return schema;
+}
+
+// 6. EPK SERVICE
+// -----------------------------------------------------------------------------
+
+// The electronic press kit on /epk, as a Service with one Offer per item the
+// page lists with a price. Built from the same menu the page renders, so the
+// markup cannot drift from it: coming-later items (available: false) are left
+// out, as they are off the page.
+//
+// Every price is before sales tax, which the page says, so each Offer states
+// valueAddedTaxIncluded: false. Per-unit and yearly items say so with a unit
+// text; the percent-priced rush has no fixed price and is described, not
+// priced. The page takes inquiries, not orders, so no Offer claims a checkout
+// URL or availability.
+export function buildEpkServiceSchema(
+  menu: readonly EpkMenuItem[],
+  description: string,
+): WithContext<Service> {
+  const listed = menu.filter((item) => item.available);
+  const base = listed.find((item) => item.id === "base-kit");
+
+  const offerFor = (item: EpkMenuItem): Offer => {
+    const offer: Offer = {
+      "@type": "Offer",
+      name: item.name,
+      description: item.description,
+      url: `${SITE_URL}/epk`,
+      seller: { "@id": ORGANIZATION_ID },
+    };
+    if (item.percent !== undefined) {
+      return { ...offer, description: `${item.description} ${priceLabel(item)}.` };
+    }
+    const unitText =
+      item.unit === "year" ? "per year" : item.unit === "each" || item.input === "quantity" ? "each" : undefined;
+    return {
+      ...offer,
+      price: item.price,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: item.price,
+        priceCurrency: "USD",
+        valueAddedTaxIncluded: false,
+        ...(unitText ? { unitText } : {}),
+      },
+    };
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/epk#service`,
+    name: "Electronic Press Kit",
+    serviceType: "Electronic press kit",
+    description,
+    url: `${SITE_URL}/epk`,
+    provider: { "@id": ORGANIZATION_ID },
+    ...(base ? { offers: offerFor(base) } : {}),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Electronic Press Kit menu",
+      itemListElement: listed.map(offerFor),
+    },
+  };
 }

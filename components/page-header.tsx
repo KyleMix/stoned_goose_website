@@ -4,11 +4,13 @@ type Props = {
   eyebrow?: string;
   title: ReactNode;
   body?: ReactNode;
+  /** Anything that belongs in the masthead after the body: a price, a CTA. */
+  children?: ReactNode;
 };
 
 // Standard page-top masthead. Used by every internal page so the editorial
 // rhythm stays consistent.
-export function PageHeader({ eyebrow, title, body }: Props) {
+export function PageHeader({ eyebrow, title, body, children }: Props) {
   return (
     <section
       data-surface="tuxedo"
@@ -28,6 +30,7 @@ export function PageHeader({ eyebrow, title, body }: Props) {
             {body}
           </p>
         )}
+        {children}
       </div>
     </section>
   );

@@ -28,6 +28,8 @@ export const KNOWN_ROUTES = new Set<string>([
   // are all gone with them.
   "/open-mics",
   "/watch",
+  // Electronic press kit inquiry, for performers.
+  "/epk",
   "/about",
   "/book",
   "/sponsor",

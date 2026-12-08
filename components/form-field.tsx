@@ -7,7 +7,7 @@ import { useFormContext } from "react-hook-form";
 // text-base prevents iOS Safari's auto-zoom on focus (16px+ disables it).
 // Keyboard focus keeps a visible gold outline (the border-color shift
 // alone is too subtle to satisfy WCAG focus visibility).
-const baseInputClass =
+export const baseInputClass =
   "block w-full min-h-[48px] bg-transparent border-0 border-b border-smoke px-0 py-3 text-base text-surface-ivory placeholder:text-smoke focus:border-accent-gold focus:outline-none focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-gold";
 
 const errorInputClass = "border-accent-gold";
@@ -36,7 +36,7 @@ export function FieldLabel({ htmlFor, children, required, optional }: LabelProps
 
 // Reserved space under each input for inline error text. Keeps the layout
 // stable so the form doesn't shift vertically when validation flips on.
-function FieldError({ id, message }: { id: string; message?: string }) {
+export function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <p
       id={id}

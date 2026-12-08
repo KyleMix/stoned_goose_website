@@ -53,6 +53,10 @@
       "href": "/watch"
     },
     {
+      "label": "EPK",
+      "href": "/epk"
+    },
+    {
       "label": "Shop",
       "href": "/shop"
     }
@@ -80,6 +84,10 @@
           {
             "label": "Watch",
             "href": "/watch"
+          },
+          {
+            "label": "EPK",
+            "href": "/epk"
           },
           {
             "label": "Shop",

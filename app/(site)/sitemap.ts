@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // under this path are gone, and so is the Log Cabin room.
     "/open-mics",
     "/watch",
+    "/epk",
     "/about",
     "/book",
     "/sponsor",

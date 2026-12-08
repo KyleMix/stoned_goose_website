@@ -72,6 +72,7 @@ const DEFAULT_NAV: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Open Mic", href: "/open-mics" },
   { label: "Watch", href: "/watch" },
+  { label: "EPK", href: "/epk" },
   { label: "Shop", href: "/shop" },
 ];
 
@@ -95,6 +96,7 @@ const DEFAULT_FOOTER: {
         { label: "About", href: "/about" },
         { label: "Open Mic", href: "/open-mics" },
         { label: "Watch", href: "/watch" },
+        { label: "EPK", href: "/epk" },
         { label: "Shop", href: "/shop" },
       ],
     },

@@ -21,6 +21,7 @@ export const RESERVED_SLUGS: readonly string[] = [
   "book",
   "contact",
   "shop",
+  "epk",
   // Admin + framework
   "keystatic",
   "admin",
