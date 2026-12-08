@@ -1,14 +1,6 @@
 {
-  "fetchedAt": "2026-12-07T18:03:37.172Z",
+  "fetchedAt": "2026-12-08T09:17:34.967Z",
   "shows": [
-    {
-      "id": "laughs-comedy-club-2026-12-06 19:00:00-comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-s",
-      "clubSlug": "laughs-comedy-club",
-      "title": "Comedy DOPAMINE DEALERS -Sun. Dec. 6th @ 7 PM -Presented by Luke Severeid",
-      "start": "2026-12-06T19:00:00",
-      "url": "https://www.eventbrite.com/e/comedy-dopamine-dealers-sun-dec-6th-7-pm-presented-by-luke-severeid-tickets-2004085736386",
-      "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/banner-dopamine-dealers-jan27-1080.png"
-    },
     {
       "id": "tacoma-comedy-club-2026-12-10T03:00:00Z-casey-frey",
       "clubSlug": "tacoma-comedy-club",
@@ -352,6 +344,22 @@
       "start": "2026-12-26T02:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/392460",
       "image": "https://s3.amazonaws.com/seat-engine-files-production/talent/headshots/photos/29841/full/data?1603548838"
+    },
+    {
+      "id": "emerald-city-comedy-club-2026-12-27T03:00:00Z-nick-thune",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Nick Thune",
+      "start": "2026-12-27T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/399075",
+      "image": "https://files.seatengine.com/talent/headshots/photos/82796/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2026-12-27T05:30:00Z-nick-thune",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Nick Thune",
+      "start": "2026-12-27T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/399076",
+      "image": "https://files.seatengine.com/talent/headshots/photos/82796/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-27T22:00:00Z-nightmare-before-christmas-drag-brunch",
