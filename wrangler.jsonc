@@ -3,7 +3,7 @@
   "name": "stonedgoosewebsite",
   "compatibility_date": "2026-01-01",
 
-  // Static assets, plus a pass-through Worker that does nothing.
+  // Static assets, plus a Worker that serves one JSON endpoint.
   //
   // This site is still a Next.js static export (output: 'export') that writes
   // to /out, and there is still no server build and no Next adapter. Without
@@ -12,13 +12,38 @@
   // pointing `main` at our own Worker keeps that detection off and is not the
   // adapter CLAUDE.md rules out.
   //
+  // The Worker answers POST /api/epk-inquiry, the EPK inquiry form
+  // (worker/epk-inquiry.ts). `run_worker_first` sends /api/* to it before the
+  // asset lookup; every other path is served straight from /out.
+  //
   // Deploy with `npx wrangler deploy`.
   "main": "worker/index.ts",
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+
+  // Where EPK inquiry notifications are sent, through formsubmit.co. Not a
+  // secret: formsubmit puts it in the request URL. Change it here, or in the
+  // Cloudflare dashboard (a dashboard value is overwritten by the next
+  // `wrangler deploy` unless it is changed here too).
+  "vars": {
+    "EPK_INQUIRY_TO": "kyle@stonedgooseproductions.com"
+  },
+
+  // Per-IP limit on EPK inquiries: 5 a minute. Cloudflare's built-in rate
+  // limiting, no extra service. namespace_id is any number unique within the
+  // account. If this binding is ever removed, the Worker falls back to a
+  // weaker per-isolate limit rather than none.
+  "ratelimits": [
+    {
+      "name": "EPK_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
 
   "observability": {
     "enabled": true
