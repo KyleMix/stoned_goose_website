@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           # 22, not 20: the EPK inquiry test runs the real D1 schema on
           # node:sqlite, which Node 20 does not have. Node 20 is end of life.
