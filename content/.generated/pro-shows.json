@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-12-08T20:34:27.177Z",
+  "fetchedAt": "2026-12-10T21:45:13.327Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-10T03:00:00Z-casey-frey",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Casey Frey",
-      "start": "2026-12-10T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/386017",
-      "image": "https://files.seatengine.com/talent/headshots/photos/93754/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-10T03:30:00Z-nori-reed-nori-is-present-live-at-emerald-city-comedy-club",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Nori Reed: Nori Is Present LIVE at Emerald City Comedy Club",
-      "start": "2026-12-10T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/371817",
-      "image": "https://files.seatengine.com/talent/headshots/photos/91391/full/data"
-    },
     {
       "id": "laughs-comedy-club-2026-12-10 20:00:00-comedy-show-fahim-anwar-dec-10th-12th-at-laughs-comedy-club-",
       "clubSlug": "laughs-comedy-club",
