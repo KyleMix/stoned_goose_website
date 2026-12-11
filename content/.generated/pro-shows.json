@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T21:45:13.327Z",
+  "fetchedAt": "2026-12-11T13:03:42.191Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-10 20:00:00-comedy-show-fahim-anwar-dec-10th-12th-at-laughs-comedy-club-",
@@ -8,30 +8,6 @@
       "start": "2026-12-10T20:00:00",
       "url": "https://www.eventbrite.com/e/comedy-show-fahim-anwar-dec-10th-12th-at-laughs-comedy-club-seattle-tickets-1989421356832",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-FahimAnwar_SEA-122026-1080.png"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-11T03:00:00Z-usama-siddiquee",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Usama Siddiquee",
-      "start": "2026-12-11T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/372863",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-11T03:30:00Z-natasha-leggero",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Natasha Leggero",
-      "start": "2026-12-11T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387107",
-      "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-11T05:45:00Z-usama-siddiquee",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Usama Siddiquee",
-      "start": "2026-12-11T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/398136",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
     },
     {
       "id": "tacoma-comedy-club-2026-12-12T03:00:00Z-usama-siddiquee",
