@@ -1,62 +1,6 @@
 {
-  "fetchedAt": "2026-12-11T13:03:42.191Z",
+  "fetchedAt": "2026-12-12T09:02:49.388Z",
   "shows": [
-    {
-      "id": "laughs-comedy-club-2026-12-10 20:00:00-comedy-show-fahim-anwar-dec-10th-12th-at-laughs-comedy-club-",
-      "clubSlug": "laughs-comedy-club",
-      "title": "Comedy Show: Fahim Anwar Dec. 10th-12th at Laughs Comedy Club- Seattle",
-      "start": "2026-12-10T20:00:00",
-      "url": "https://www.eventbrite.com/e/comedy-show-fahim-anwar-dec-10th-12th-at-laughs-comedy-club-seattle-tickets-1989421356832",
-      "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-FahimAnwar_SEA-122026-1080.png"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-12T03:00:00Z-usama-siddiquee",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Usama Siddiquee",
-      "start": "2026-12-12T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/372864",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-12T03:00:00Z-natasha-leggero",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Natasha Leggero",
-      "start": "2026-12-12T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387108",
-      "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-12T03:30:00Z-dave-landau",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Dave Landau",
-      "start": "2026-12-12T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/380119",
-      "image": "https://files.seatengine.com/talent/headshots/photos/93873/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-12T05:30:00Z-natasha-leggero",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Natasha Leggero",
-      "start": "2026-12-12T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387109",
-      "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-12T05:45:00Z-usama-siddiquee",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Usama Siddiquee",
-      "start": "2026-12-12T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/372866",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-12T05:45:00Z-dave-landau",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Dave Landau",
-      "start": "2026-12-12T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/380121",
-      "image": "https://files.seatengine.com/talent/headshots/photos/93873/full/data"
-    },
     {
       "id": "emerald-city-comedy-club-2026-12-13T00:00:00Z-dustin-anderson",
       "clubSlug": "emerald-city-comedy-club",
@@ -136,14 +80,6 @@
       "start": "2026-12-15T03:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/386396",
       "image": "https://files.seatengine.com/talent/headshots/photos/95335/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-16T03:30:00Z-jerry-garcia",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Jerry Garcia",
-      "start": "2026-12-16T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/388932",
-      "image": "https://files.seatengine.com/talent/headshots/photos/96005/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-17T03:30:00Z-eddie-pepitone",
@@ -306,12 +242,28 @@
       "image": "https://s3.amazonaws.com/seat-engine-files-production/talent/headshots/photos/29841/full/data?1603548838"
     },
     {
+      "id": "tacoma-comedy-club-2026-12-27T02:00:00Z-david-jolly",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "David Jolly",
+      "start": "2026-12-27T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/365913",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89683/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2026-12-27T03:00:00Z-nick-thune",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Nick Thune",
       "start": "2026-12-27T03:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/399075",
       "image": "https://files.seatengine.com/talent/headshots/photos/82796/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-27T04:45:00Z-david-jolly",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "David Jolly",
+      "start": "2026-12-27T04:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/365915",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89683/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-27T05:30:00Z-nick-thune",
@@ -328,6 +280,14 @@
       "start": "2026-12-27T22:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/395803",
       "image": "https://files.seatengine.com/talent/headshots/photos/97977/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2026-12-28T02:00:00Z-david-jolly",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "David Jolly",
+      "start": "2026-12-28T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/365914",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89683/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2026-12-28T03:00:00Z-lavelle-dontae",
@@ -506,12 +466,28 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/96792/full/data"
     },
     {
+      "id": "emerald-city-comedy-club-2027-01-17T22:00:00Z-scooby-doo-drag-brunch",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Scooby Doo Drag Brunch",
+      "start": "2027-01-17T22:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/399899",
+      "image": "https://files.seatengine.com/talent/headshots/photos/99148/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-18T03:00:00Z-nurse-blake",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Nurse Blake",
       "start": "2027-01-18T03:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/389147",
       "image": "https://files.seatengine.com/talent/headshots/photos/96792/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-21T03:30:00Z-kevin-james-thornton",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Kevin James Thornton",
+      "start": "2027-01-21T03:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/398117",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89571/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-21 20:00:00-comedy-show-ricci-armani-jan-21st-thursday-at-8pm-laughs-com",
