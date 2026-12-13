@@ -1,46 +1,6 @@
 {
-  "fetchedAt": "2026-12-13T03:41:14.593Z",
+  "fetchedAt": "2026-12-13T20:44:09.130Z",
   "shows": [
-    {
-      "id": "emerald-city-comedy-club-2026-12-13T03:00:00Z-natasha-leggero",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Natasha Leggero",
-      "start": "2026-12-13T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387110",
-      "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-13T03:30:00Z-dave-landau",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Dave Landau",
-      "start": "2026-12-13T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/380120",
-      "image": "https://files.seatengine.com/talent/headshots/photos/93873/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-13T04:45:00Z-usama-siddiquee",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Usama Siddiquee",
-      "start": "2026-12-13T04:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/372867",
-      "image": "https://files.seatengine.com/talent/headshots/photos/76196/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-13T05:30:00Z-natasha-leggero",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Natasha Leggero",
-      "start": "2026-12-13T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387111",
-      "image": "https://files.seatengine.com/talent/headshots/photos/59490/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-13T05:45:00Z-dave-landau",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Dave Landau",
-      "start": "2026-12-13T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/380122",
-      "image": "https://files.seatengine.com/talent/headshots/photos/93873/full/data"
-    },
     {
       "id": "tacoma-comedy-club-2026-12-13T22:00:00Z-stone-cold-the-jackal-holiday-show",
       "clubSlug": "tacoma-comedy-club",
@@ -314,12 +274,28 @@
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-AuggieSmithNYE_SEA-12312026-f1-1080.png"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-01T03:30:00Z-steve-rannazzisi",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steve Rannazzisi",
+      "start": "2027-01-01T03:30:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/397926",
+      "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-01T03:30:00Z-chris-higgins",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Chris Higgins",
       "start": "2027-01-01T03:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/392367",
       "image": "https://files.seatengine.com/talent/headshots/photos/83064/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-01T06:30:00Z-steve-rannazzisi",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steve Rannazzisi",
+      "start": "2027-01-01T06:30:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/397927",
+      "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-01T06:30:00Z-chris-higgins",
@@ -336,6 +312,14 @@
       "start": "2027-01-01T19:15:00",
       "url": "https://www.eventbrite.com/e/comedy-show-raanan-hershberg-jan-1st-and-2nd-at-laughs-comedy-seattle-tickets-2002843045464",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/LaughsCC-EventBrite-RaananHershberg_SEA-012027-1080.png"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-02T03:30:00Z-steve-rannazzisi",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Steve Rannazzisi",
+      "start": "2027-01-02T03:30:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/398878",
+      "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-05 17:30:00-standup-comedy-class-with-andrew-frank",
@@ -504,6 +488,38 @@
       "start": "2027-01-22T03:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/394797",
       "image": "https://files.seatengine.com/talent/headshots/photos/97677/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-23T03:00:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-23T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389151",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-23T05:30:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-23T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389152",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-24T03:00:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-24T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389153",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-24T05:30:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-24T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389154",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-29 19:15:00-comedy-show-moshe-kasher-on-jan-29th-and-30th-at-laughs-come",
