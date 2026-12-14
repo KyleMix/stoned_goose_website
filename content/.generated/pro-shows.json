@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-12-13T20:44:09.130Z",
+  "fetchedAt": "2026-12-14T11:52:16.057Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-13T22:00:00Z-stone-cold-the-jackal-holiday-show",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Stone Cold & The Jackal Holiday Show",
-      "start": "2026-12-13T22:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/364972",
-      "image": "https://files.seatengine.com/talent/headshots/photos/90965/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-14T03:00:00Z-adam-mamawala",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Adam Mamawala",
-      "start": "2026-12-14T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/387597",
-      "image": "https://files.seatengine.com/talent/headshots/photos/95670/full/data"
-    },
     {
       "id": "emerald-city-comedy-club-2026-12-15T03:30:00Z-tommy-armstrong",
       "clubSlug": "emerald-city-comedy-club",
@@ -290,12 +274,28 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/83064/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-01T04:00:00Z-heather-shaw",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Heather Shaw",
+      "start": "2027-01-01T04:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/371269",
+      "image": "https://files.seatengine.com/talent/headshots/photos/79640/full/data"
+    },
+    {
       "id": "tacoma-comedy-club-2027-01-01T06:30:00Z-steve-rannazzisi",
       "clubSlug": "tacoma-comedy-club",
       "title": "Steve Rannazzisi",
       "start": "2027-01-01T06:30:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/397927",
       "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-01T06:30:00Z-heather-shaw",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Heather Shaw",
+      "start": "2027-01-01T06:30:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/371271",
+      "image": "https://files.seatengine.com/talent/headshots/photos/79640/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-01T06:30:00Z-chris-higgins",
