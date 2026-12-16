@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T09:17:42.593Z",
+  "fetchedAt": "2026-12-16T05:29:50.663Z",
   "shows": [
     {
       "id": "emerald-city-comedy-club-2026-12-17T03:30:00Z-eddie-pepitone",
@@ -362,6 +362,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/84265/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-03T05:45:00Z-heather-shaw",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Heather Shaw",
+      "start": "2027-01-03T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/371270",
+      "image": "https://files.seatengine.com/talent/headshots/photos/79640/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-04T03:00:00Z-shane-torres",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Shane Torres",
@@ -528,6 +536,14 @@
       "start": "2027-01-21T20:00:00",
       "url": "https://www.eventbrite.com/e/comedy-show-ricci-armani-jan-21st-thursday-at-8pm-laughs-comedy-seattle-tickets-2004029968583",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/LaughsCC-Eventbrite-RicciArmani-01212027-1080.png"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-22T03:30:00Z-carmen-christopher",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Carmen Christopher",
+      "start": "2027-01-22T03:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/394797",
+      "image": "https://files.seatengine.com/talent/headshots/photos/97677/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-29 19:15:00-comedy-show-moshe-kasher-on-jan-29th-and-30th-at-laughs-come",
