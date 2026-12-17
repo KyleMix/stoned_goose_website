@@ -1,14 +1,6 @@
 {
-  "fetchedAt": "2026-12-16T05:29:50.663Z",
+  "fetchedAt": "2026-12-17T04:08:44.679Z",
   "shows": [
-    {
-      "id": "emerald-city-comedy-club-2026-12-17T03:30:00Z-eddie-pepitone",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Eddie Pepitone",
-      "start": "2026-12-17T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/388837",
-      "image": "https://files.seatengine.com/talent/headshots/photos/95989/full/data"
-    },
     {
       "id": "tacoma-comedy-club-2026-12-18T03:00:00Z-hans-kim",
       "clubSlug": "tacoma-comedy-club",
@@ -544,6 +536,38 @@
       "start": "2027-01-22T03:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/394797",
       "image": "https://files.seatengine.com/talent/headshots/photos/97677/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-23T03:00:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-23T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389151",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-23T05:30:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-23T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389152",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-24T03:00:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-24T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389153",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-24T05:30:00Z-pauly-shore",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Pauly Shore",
+      "start": "2027-01-24T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389154",
+      "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-29 19:15:00-comedy-show-moshe-kasher-on-jan-29th-and-30th-at-laughs-come",
