@@ -1,22 +1,6 @@
 {
-  "fetchedAt": "2026-12-17T04:08:44.679Z",
+  "fetchedAt": "2026-12-18T11:53:06.606Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-18T03:00:00Z-hans-kim",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Hans Kim",
-      "start": "2026-12-18T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/353283",
-      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-18T03:30:00Z-craig-conant",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Conant",
-      "start": "2026-12-18T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/360837",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
-    },
     {
       "id": "laughs-comedy-club-2026-12-18 19:15:00-comedy-show-josh-ocean-thomas-on-dec-18th-038-19th-laughs-co",
       "clubSlug": "laughs-comedy-club",
