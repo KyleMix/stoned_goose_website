@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T11:53:06.606Z",
+  "fetchedAt": "2026-12-19T11:20:09.995Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-18 19:15:00-comedy-show-josh-ocean-thomas-on-dec-18th-038-19th-laughs-co",
@@ -8,54 +8,6 @@
       "start": "2026-12-18T19:15:00",
       "url": "https://www.eventbrite.com/e/comedy-show-josh-ocean-thomas-on-dec-18th-19th-laughs-comedy-seattle-tickets-2004028812124",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-JoshOceanThomas_SEA-122026-f1-1080.png"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-19T03:00:00Z-hans-kim",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Hans Kim",
-      "start": "2026-12-19T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/353284",
-      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-19T03:00:00Z-craig-conant",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Conant",
-      "start": "2026-12-19T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/360838",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-19T03:30:00Z-tom-arnold",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Tom Arnold",
-      "start": "2026-12-19T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/395015",
-      "image": "https://files.seatengine.com/talent/headshots/photos/80336/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-19T05:30:00Z-craig-conant",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Conant",
-      "start": "2026-12-19T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/360840",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-19T05:45:00Z-hans-kim",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Hans Kim",
-      "start": "2026-12-19T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/353286",
-      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-19T05:45:00Z-tom-arnold",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Tom Arnold",
-      "start": "2026-12-19T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/395018",
-      "image": "https://files.seatengine.com/talent/headshots/photos/80336/full/data"
     },
     {
       "id": "tacoma-comedy-club-2026-12-20T03:00:00Z-hans-kim",
@@ -314,6 +266,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/84265/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-03T02:00:00Z-john-caparulo",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "John Caparulo",
+      "start": "2027-01-03T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/388510",
+      "image": "https://s3.amazonaws.com/seat-engine-files-production/talent/headshots/photos/20087/full/data?1535073985"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-03T03:00:00Z-shane-torres",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Shane Torres",
@@ -328,6 +288,14 @@
       "start": "2027-01-03T03:30:00Z",
       "url": "https://www.tacomacomedyclub.com/shows/371268",
       "image": "https://files.seatengine.com/talent/headshots/photos/79640/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-03T04:45:00Z-john-caparulo",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "John Caparulo",
+      "start": "2027-01-03T04:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/388512",
+      "image": "https://s3.amazonaws.com/seat-engine-files-production/talent/headshots/photos/20087/full/data?1535073985"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-03T05:30:00Z-shane-torres",
