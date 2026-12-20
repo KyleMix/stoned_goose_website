@@ -1,54 +1,6 @@
 {
-  "fetchedAt": "2026-12-19T20:48:15.828Z",
+  "fetchedAt": "2026-12-20T11:29:32.121Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-20T03:00:00Z-hans-kim",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Hans Kim",
-      "start": "2026-12-20T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/353285",
-      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-20T03:00:00Z-craig-conant",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Conant",
-      "start": "2026-12-20T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/360839",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-20T03:30:00Z-tom-arnold",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Tom Arnold",
-      "start": "2026-12-20T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/395016",
-      "image": "https://files.seatengine.com/talent/headshots/photos/80336/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-20T05:30:00Z-craig-conant",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Craig Conant",
-      "start": "2026-12-20T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/360841",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89871/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-20T05:45:00Z-hans-kim",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Hans Kim",
-      "start": "2026-12-20T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/353287",
-      "image": "https://files.seatengine.com/talent/headshots/photos/45413/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-20T05:45:00Z-tom-arnold",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Tom Arnold",
-      "start": "2026-12-20T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/395019",
-      "image": "https://files.seatengine.com/talent/headshots/photos/80336/full/data"
-    },
     {
       "id": "laughs-comedy-club-2026-12-20 19:00:00-comedy-show-daniel-bridge-gadd-at-laughs-comedy-club-on-dec-",
       "clubSlug": "laughs-comedy-club",
@@ -322,6 +274,14 @@
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/25057_image.png"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-07T03:00:00Z-psychic-medium-travis-holp",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Psychic Medium: Travis Holp",
+      "start": "2027-01-07T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/382085",
+      "image": "https://files.seatengine.com/talent/headshots/photos/84672/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-08T03:30:00Z-francisco-ramos",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Francisco Ramos",
@@ -512,6 +472,14 @@
       "start": "2027-01-24T05:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/389154",
       "image": "https://files.seatengine.com/talent/headshots/photos/47175/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-25T00:00:00Z-heroes-off-duty-presents-scrubs-badges-live",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Heroes Off Duty Presents: Scrubs & Badges LIVE!",
+      "start": "2027-01-25T00:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/395433",
+      "image": "https://files.seatengine.com/talent/headshots/photos/97840/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-29 19:15:00-comedy-show-moshe-kasher-on-jan-29th-and-30th-at-laughs-come",
