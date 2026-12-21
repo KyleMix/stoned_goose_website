@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T11:29:32.121Z",
+  "fetchedAt": "2026-12-21T03:28:10.757Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-20 19:00:00-comedy-show-daniel-bridge-gadd-at-laughs-comedy-club-on-dec-",
@@ -282,6 +282,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/84672/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-08T03:00:00Z-alfred-robles",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Alfred Robles",
+      "start": "2027-01-08T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/384464",
+      "image": "https://files.seatengine.com/talent/headshots/photos/85729/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-08T03:30:00Z-francisco-ramos",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Francisco Ramos",
@@ -296,6 +304,14 @@
       "start": "2027-01-08T18:00:00",
       "url": "https://www.eventbrite.com/e/comedy-show-caitlin-peluffo-jan-8th-and-9th-at-laughs-comedy-club-seattle-tickets-1989364247015",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-CaitlinPeluffo_SEA-012027-1080.png"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-09T03:00:00Z-alfred-robles",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Alfred Robles",
+      "start": "2027-01-09T03:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/384465",
+      "image": "https://files.seatengine.com/talent/headshots/photos/85729/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-09T03:00:00Z-mo-amer",
@@ -314,12 +330,36 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/96116/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-09T05:45:00Z-alfred-robles",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Alfred Robles",
+      "start": "2027-01-09T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/384467",
+      "image": "https://files.seatengine.com/talent/headshots/photos/85729/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-10T02:00:00Z-alfred-robles",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Alfred Robles",
+      "start": "2027-01-10T02:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/384466",
+      "image": "https://files.seatengine.com/talent/headshots/photos/85729/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-10T03:00:00Z-mo-amer",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Mo Amer",
       "start": "2027-01-10T03:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/389306",
       "image": "https://files.seatengine.com/talent/headshots/photos/96116/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-10T04:45:00Z-alfred-robles",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Alfred Robles",
+      "start": "2027-01-10T04:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/384468",
+      "image": "https://files.seatengine.com/talent/headshots/photos/85729/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-10T05:30:00Z-mo-amer",
