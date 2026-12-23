@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T23:59:15.095Z",
+  "fetchedAt": "2026-12-23T04:19:24.889Z",
   "shows": [
     {
       "id": "emerald-city-comedy-club-2026-12-25T02:00:00Z-closed-for-christmas",
@@ -504,6 +504,14 @@
       "start": "2027-01-25T00:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/395433",
       "image": "https://files.seatengine.com/talent/headshots/photos/97840/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-01-25T03:00:00Z-sureni-weerasekera",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Sureni Weerasekera",
+      "start": "2027-01-25T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/398133",
+      "image": "https://files.seatengine.com/talent/headshots/photos/83722/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-29 19:15:00-comedy-show-moshe-kasher-on-jan-29th-and-30th-at-laughs-come",
