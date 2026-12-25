@@ -1,14 +1,6 @@
 {
-  "fetchedAt": "2026-12-24T04:26:22.486Z",
+  "fetchedAt": "2026-12-25T04:05:41.891Z",
   "shows": [
-    {
-      "id": "emerald-city-comedy-club-2026-12-25T02:00:00Z-closed-for-christmas",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Closed for Christmas",
-      "start": "2026-12-25T02:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/392459",
-      "image": "https://s3.amazonaws.com/seat-engine-files-production/talent/headshots/photos/29841/full/data?1603548838"
-    },
     {
       "id": "emerald-city-comedy-club-2026-12-26T02:00:00Z-closed-for-christmas",
       "clubSlug": "emerald-city-comedy-club",
@@ -354,6 +346,14 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/96116/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-10T03:30:00Z-liz-miele",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Liz Miele",
+      "start": "2027-01-10T03:30:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/377612",
+      "image": "https://files.seatengine.com/talent/headshots/photos/92873/full/data"
+    },
+    {
       "id": "tacoma-comedy-club-2027-01-10T04:45:00Z-alfred-robles",
       "clubSlug": "tacoma-comedy-club",
       "title": "Alfred Robles",
@@ -368,6 +368,14 @@
       "start": "2027-01-10T05:30:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/389309",
       "image": "https://files.seatengine.com/talent/headshots/photos/96116/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-10T05:45:00Z-liz-miele",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Liz Miele",
+      "start": "2027-01-10T05:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/377614",
+      "image": "https://files.seatengine.com/talent/headshots/photos/92873/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-11T03:00:00Z-mo-amer",
