@@ -1,46 +1,6 @@
 {
-  "fetchedAt": "2026-12-27T03:46:09.453Z",
+  "fetchedAt": "2026-12-27T12:29:27.796Z",
   "shows": [
-    {
-      "id": "tacoma-comedy-club-2026-12-27T03:00:00Z-jason-ellis",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Jason Ellis",
-      "start": "2026-12-27T03:00:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/396006",
-      "image": "https://files.seatengine.com/talent/headshots/photos/64022/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-27T03:00:00Z-nick-thune",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Nick Thune",
-      "start": "2026-12-27T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/399075",
-      "image": "https://files.seatengine.com/talent/headshots/photos/82796/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-27T04:45:00Z-david-jolly",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "David Jolly",
-      "start": "2026-12-27T04:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/365915",
-      "image": "https://files.seatengine.com/talent/headshots/photos/89683/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2026-12-27T05:30:00Z-nick-thune",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Nick Thune",
-      "start": "2026-12-27T05:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/399076",
-      "image": "https://files.seatengine.com/talent/headshots/photos/82796/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2026-12-27T05:45:00Z-jason-ellis",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Jason Ellis",
-      "start": "2026-12-27T05:45:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/396007",
-      "image": "https://files.seatengine.com/talent/headshots/photos/64022/full/data"
-    },
     {
       "id": "emerald-city-comedy-club-2026-12-27T22:00:00Z-nightmare-before-christmas-drag-brunch",
       "clubSlug": "emerald-city-comedy-club",
@@ -362,12 +322,28 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/92873/full/data"
     },
     {
+      "id": "tacoma-comedy-club-2027-01-11T01:00:00Z-adam-carolla",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Adam Carolla",
+      "start": "2027-01-11T01:00:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/395237",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89207/full/data"
+    },
+    {
       "id": "emerald-city-comedy-club-2027-01-11T03:00:00Z-mo-amer",
       "clubSlug": "emerald-city-comedy-club",
       "title": "Mo Amer",
       "start": "2027-01-11T03:00:00Z",
       "url": "https://www.emeraldcitycomedy.com/shows/389307",
       "image": "https://files.seatengine.com/talent/headshots/photos/96116/full/data"
+    },
+    {
+      "id": "tacoma-comedy-club-2027-01-11T03:45:00Z-adam-carolla",
+      "clubSlug": "tacoma-comedy-club",
+      "title": "Adam Carolla",
+      "start": "2027-01-11T03:45:00Z",
+      "url": "https://www.tacomacomedyclub.com/shows/395238",
+      "image": "https://files.seatengine.com/talent/headshots/photos/89207/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-01-14 20:00:00-comedy-show-ahamed-weinberg-jan-14th-thursday-at-8pm",
