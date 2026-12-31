@@ -1,14 +1,6 @@
 {
-  "fetchedAt": "2026-12-30T04:28:15.745Z",
+  "fetchedAt": "2026-12-31T04:37:46.905Z",
   "shows": [
-    {
-      "id": "emerald-city-comedy-club-2026-12-31T03:30:00Z-janine-harouni",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Janine Harouni",
-      "start": "2026-12-31T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/387271",
-      "image": "https://files.seatengine.com/talent/headshots/photos/95568/full/data"
-    },
     {
       "id": "laughs-comedy-club-2026-12-31 19:00:00-new-year-8217-s-eve-comedy-show-at-laughs-comedy-club-seattl",
       "clubSlug": "laughs-comedy-club",
@@ -562,12 +554,52 @@
       "image": "https://files.seatengine.com/talent/headshots/photos/98002/full/data"
     },
     {
+      "id": "emerald-city-comedy-club-2027-02-05T03:30:00Z-matthew-broussard",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Matthew Broussard",
+      "start": "2027-02-05T03:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389156",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94931/full/data"
+    },
+    {
       "id": "laughs-comedy-club-2027-02-05 19:15:00-comedy-show-andy-haynes-on-feb-5-038-6th-at-laughs-comedy-se",
       "clubSlug": "laughs-comedy-club",
       "title": "Comedy Show: Andy Haynes on Feb. 5 &#038; 6th at Laughs Comedy- Seattle",
       "start": "2027-02-05T19:15:00",
       "url": "https://www.eventbrite.com/e/comedy-show-andy-haynes-on-feb-5-6th-at-laughs-comedy-seattle-tickets-2002848381424",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/24925_image.jpg"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-02-06T03:00:00Z-matthew-broussard",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Matthew Broussard",
+      "start": "2027-02-06T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389157",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94931/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-02-06T05:30:00Z-matthew-broussard",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Matthew Broussard",
+      "start": "2027-02-06T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389158",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94931/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-02-07T03:00:00Z-matthew-broussard",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Matthew Broussard",
+      "start": "2027-02-07T03:00:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389159",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94931/full/data"
+    },
+    {
+      "id": "emerald-city-comedy-club-2027-02-07T05:30:00Z-matthew-broussard",
+      "clubSlug": "emerald-city-comedy-club",
+      "title": "Matthew Broussard",
+      "start": "2027-02-07T05:30:00Z",
+      "url": "https://www.emeraldcitycomedy.com/shows/389160",
+      "image": "https://files.seatengine.com/talent/headshots/photos/94931/full/data"
     },
     {
       "id": "laughs-comedy-club-2027-02-12 19:15:00-comedy-show-julia-hladkowicz-8211-feb-12th-and-13th-8211-lau",
