@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T04:37:46.905Z",
+  "fetchedAt": "2027-01-01T04:53:09.726Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2026-12-31 19:00:00-new-year-8217-s-eve-comedy-show-at-laughs-comedy-club-seattl",
@@ -8,22 +8,6 @@
       "start": "2026-12-31T19:00:00",
       "url": "https://www.eventbrite.com/e/new-years-eve-comedy-show-at-laughs-comedy-club-seattle-2-shows-tickets-2004030545308",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/11/LaughsCC-Eventbrite-AuggieSmithNYE_SEA-12312026-f1-1080.png"
-    },
-    {
-      "id": "tacoma-comedy-club-2027-01-01T03:30:00Z-steve-rannazzisi",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Steve Rannazzisi",
-      "start": "2027-01-01T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/397926",
-      "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
-    },
-    {
-      "id": "emerald-city-comedy-club-2027-01-01T03:30:00Z-chris-higgins",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Chris Higgins",
-      "start": "2027-01-01T03:30:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/392367",
-      "image": "https://files.seatengine.com/talent/headshots/photos/83064/full/data"
     },
     {
       "id": "tacoma-comedy-club-2027-01-01T04:00:00Z-heather-shaw",
