@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T23:06:44.914Z",
+  "fetchedAt": "2027-01-02T04:22:24.739Z",
   "shows": [
     {
       "id": "laughs-comedy-club-2027-01-01 19:15:00-comedy-show-raanan-hershberg-jan-1st-and-2nd-at-laughs-comed",
@@ -8,30 +8,6 @@
       "start": "2027-01-01T19:15:00",
       "url": "https://www.eventbrite.com/e/comedy-show-raanan-hershberg-jan-1st-and-2nd-at-laughs-comedy-seattle-tickets-2002843045464",
       "image": "https://laughscomedyclub.com/wp-content/uploads/2026/10/LaughsCC-EventBrite-RaananHershberg_SEA-012027-1080.png"
-    },
-    {
-      "id": "emerald-city-comedy-club-2027-01-02T03:00:00Z-shane-torres",
-      "clubSlug": "emerald-city-comedy-club",
-      "title": "Shane Torres",
-      "start": "2027-01-02T03:00:00Z",
-      "url": "https://www.emeraldcitycomedy.com/shows/400221",
-      "image": "https://files.seatengine.com/talent/headshots/photos/84265/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2027-01-02T03:30:00Z-steve-rannazzisi",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Steve Rannazzisi",
-      "start": "2027-01-02T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/398878",
-      "image": "https://files.seatengine.com/talent/headshots/photos/98514/full/data"
-    },
-    {
-      "id": "tacoma-comedy-club-2027-01-02T03:30:00Z-heather-shaw",
-      "clubSlug": "tacoma-comedy-club",
-      "title": "Heather Shaw",
-      "start": "2027-01-02T03:30:00Z",
-      "url": "https://www.tacomacomedyclub.com/shows/371267",
-      "image": "https://files.seatengine.com/talent/headshots/photos/79640/full/data"
     },
     {
       "id": "emerald-city-comedy-club-2027-01-02T05:30:00Z-shane-torres",
